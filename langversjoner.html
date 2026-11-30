@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lange utgaver · Drake Bruseth Bibliotek</title>
+<meta name="description" content="De lange utgavene av bøkene til John John Bruseth.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+
+/* Layout: bokhylle øverst, så to hovedfaner (Ålesundbøker / Andre bøker) med underfaner, nyhetsbrev nederst. */
+:root {
+  --paper: #eef1ed;      /* kald, lys havtåke */
+  --paper-2: #e2e8e3;
+  --ink: #142a31;        /* dypt fjordvann */
+  --ink-soft: #4b5f62;
+  --verdigris: #2c7a6b;  /* irret kobber fra jugendtakene */
+  --brass: #a8792a;
+  --line: #c9d3cd;
+  --display: "Gloock", "Bodoni 72", Didot, Georgia, serif;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+  --mono: "Spline Sans Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1d21; --paper-2: #16282d; --ink: #e3ebe6; --ink-soft: #9fb2ae;
+    --verdigris: #5cb8a5; --brass: #d3a556; --line: #2a3f44; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1d21; --paper-2: #16282d; --ink: #e3ebe6; --ink-soft: #9fb2ae;
+  --verdigris: #5cb8a5; --brass: #d3a556; --line: #2a3f44; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+.wrap { max-width: 72rem; margin: 0 auto; }
+a { color: var(--verdigris); }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.mono { font: 500 .78rem var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+
+/* Topp */
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding-block: 1.5rem 0; }
+.mark { font-family: var(--display); font-size: 1.5rem; text-decoration: none; color: var(--ink); }
+.top nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.top nav a { color: var(--ink-soft); text-decoration: none; }
+.top nav a:hover { color: var(--verdigris); }
+
+
+.btn { font: 500 .8rem var(--mono); text-transform: uppercase; letter-spacing: .07em; text-decoration: none; padding: .7rem 1.2rem; border-radius: 999px; background: var(--verdigris); color: var(--paper); border: 1px solid var(--verdigris); cursor: pointer; display: inline-block; }
+.btn.ghost { background: transparent; color: var(--ink-soft); border-color: var(--line); }
+.intro { max-width: 40rem; color: var(--ink-soft); }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.05; margin: 3rem 0 1rem; }
+.lang { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem 2rem; padding-block: 2rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+.lang:target { background: var(--paper-2); margin-inline: -1rem; padding-inline: 1rem; }
+.lang img { width: 100%; height: auto; display: block; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+.lang h2 { font-family: var(--display); font-weight: 400; font-size: 1.7rem; margin: .2rem 0 .1rem; }
+.lang .by { color: var(--ink-soft); margin: 0 0 .8rem; }
+.callno { font: 400 .72rem var(--mono); color: var(--brass); letter-spacing: .06em; text-transform: uppercase; }
+.tilbake { display: inline-block; margin-block: 2rem 3rem; font: 500 .8rem var(--mono); }
+@media (max-width: 36rem) { .lang { grid-template-columns: 1fr; } .lang img { max-width: 9rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="mark" href="index.html">John John Bruseth</a>
+    <nav class="mono"><a href="index.html#katalog">← Bøkene</a></nav></header>
+  <h1>Lange utgaver</h1>
+  <p class="intro">Bøkene i biblioteket finnes i en kort utgave, som er den du ser først. Her ligger de lange: hele boka, med alle omveiene. Du kan lese den korte først og komme hit når du vil ha mer.</p>
+
+  <article class="lang" id="kjersti-horn">
+    <img src="omslag/kjersti-horn.webp" alt="Omslag: Kjersti Horn – Kvinnen i nabosetet">
+    <div>
+      <span class="callno">Biografier · Lang utgave · ca. 4 timer</span>
+      <h2>Kjersti Horn</h2>
+      <p class="by">Kvinnen i nabosetet · John John Bruseth</p>
+      <p>Hele flaneribiografien om teatersjef Kjersti Horn, med alle kapitlene, rundt 56 000 ord. Kortutgaven på ca. 40 minutter finner du i biblioteket.</p>
+      <p><a class="btn" href="/les/kjersti-horn-lang">Les hele boka</a> <a class="btn ghost" href="index.html#katalog">Til kortutgaven</a></p>
+    </div>
+  </article>
+
+  <a class="tilbake mono" href="index.html#katalog">← Tilbake til biblioteket</a>
+</div>
+</body>
+</html>

@@ -198,6 +198,11 @@ footer { padding-block: 1.5rem 2.5rem; color: var(--ink-soft); display: flex; ju
   .cv-t { font-size: calc(var(--fs) * 0.82cqi); }
 }
 .book { container-type: inline-size; }
+.bookwrap { display: flex; flex-direction: column; gap: .5rem; }
+.lesetid { font: 500 .72rem var(--mono); color: var(--ink-soft); letter-spacing: .04em; text-transform: uppercase; }
+.langlenke { font: 500 .78rem var(--mono); color: var(--verdigris); text-decoration: none; letter-spacing: .03em; }
+.langlenke:hover { text-decoration: underline; }
+.langboks { font-size: .92rem; color: var(--ink-soft); margin: 1rem 0 0; }
 .hook { font-style: italic; font-size: .88rem; line-height: 1.4; color: var(--ink-soft); margin-top: .35rem; }
 @container (min-width: 200px) { .hook { display: none; } }
 .cv-a { font: 400 6cqi/1 "EB Garamond", Georgia, serif; letter-spacing: .1em; padding-block: 0 9cqi; }
@@ -358,6 +363,7 @@ const LANSERING = [
   ["flanerier", "Bypatrioten"],
   ["biografier", "Harald Grytten"],
   ["biografier", "Astrid Overaa"],
+  ["biografier", "Kjersti Horn"],
   ["romaner", "Hviteskolen del 1"],
   ["romaner", "Hviteskolen del 2"],
   ["romaner", "Gud vet hva"],
@@ -433,7 +439,8 @@ Harald Grytten ble født i Ålesund i 1938, trettifire år etter bybrannen. Han 
 
 I denne flaneribiografien følger forfatteren ham fra gutten under bordet til den første bybrannvandringen uten ham, natt til 23. januar. Det er en lun, presis og vemodig bok om en mann som lærte en by å se seg selv.` },
   { tittel: "Kjersti Horn", undertittel: "Kvinnen i nabosetet", hoved: "alesund", under: "biografier",
-    omslag: "kjersti-horn.webp", manus: "kjersti-horn.html", farge: "#f4f2ee", tekstfarge: "#9b0a0a",
+    omslag: "kjersti-horn.webp", manus: "kjersti-horn.html",
+    utgave: "kort", lesetid: "ca. 40 min", ord: 8060, lang: "langversjoner.html#kjersti-horn", langLesetid: "ca. 4 timer", farge: "#f4f2ee", tekstfarge: "#9b0a0a",
     sitat: "Det tok meg elleve minutter å oppdage at frakken ikke var min.",
     omslagssitat: "Jeg vet ikke hvordan hun reagerer på en riktig dårlig vits, og det er viktig, for jeg har mange.",
     teaser: `Lørdag 17. oktober 2026 er det premiere på «Cabaret» på Det Norske Teatret. En sunnmøring med rød flosshatt setter seg på plassen sin, og i setet ved siden av sitter regissøren. De sier ikke et ord til hverandre hele kvelden.
@@ -1574,6 +1581,7 @@ function renderGrid() {
   $("#fanenotat").hidden = !notat;
   $("#fanenotat").textContent = notat || "";
   $("#grid").innerHTML = list.map(([b, i]) => `
+    <div class="bookwrap">
     <button class="book" type="button" data-i="${i}" aria-label="Les mer om ${esc(b.tittel)}">
       <span class="cwrap">${coverHTML(b)}<span class="peek">Les mer</span></span>
       <span class="meta">
@@ -1581,9 +1589,11 @@ function renderGrid() {
         <strong>${esc(b.tittel)}${b.undertittel ? `<span style="font-weight:400;color:var(--ink-soft)"> · ${esc(b.undertittel)}</span>` : ""}${b.eksempel ? '<span class="tag">Eksempel</span>' : ""}</strong>
         <span class="row"><span>${esc(navn(b.hoved, b.under))}</span><span class="price">${KOMMER[b.tittel] ? esc(KOMMER[b.tittel]) : `kr ${PRIS}`}</span></span>
         ${agn(b) ? `<span class="hook">«${esc(agn(b))}»</span>` : ""}
+        ${b.lesetid ? `<span class="lesetid">Kort utgave · ${esc(b.lesetid)}</span>` : ""}
         <span class="more">Les mer om boka →</span>
       </span>
-    </button>`).join("");
+    </button>${b.lang ? `<a class="langlenke" href="${esc(b.lang)}">Les hele boka (${esc(b.langLesetid)}) →</a>` : ""}
+    </div>`).join("");
   const e = $("#empty");
   e.hidden = list.length > 0;
   e.innerHTML = q
@@ -1620,6 +1630,7 @@ function openBook(i) {
       <p class="teaser">${esc(b.teaser)}</p>
       <dl class="facts">
         ${b.aar ? `<dt>Utgitt</dt><dd>${esc(b.aar)}</dd>` : ""}
+        ${b.lesetid ? `<dt>Lesetid</dt><dd>${esc(b.lesetid)} (kort utgave)</dd>` : ""}
         ${b.sider ? `<dt>Sider</dt><dd>${esc(b.sider)}</dd>` : ""}
         ${b.isbn ? `<dt>ISBN</dt><dd>${esc(b.isbn)}</dd>` : ""}
         ${b.serie ? `<dt>Serie</dt><dd>${esc(b.serie)}</dd>` : ""}
@@ -1634,6 +1645,7 @@ function openBook(i) {
       </div>
       ${PROTOTYPE && !b.kjop ? checkoutHTML(b) : ""}
       ${VIS_MANUS && b.manus ? `<button class="btn ghost readbtn" type="button" id="readBtn">Les boka</button>` : ""}
+      ${b.lang ? `<p class="langboks">Vil du ha hele boka? Den lange utgaven tar ${esc(b.langLesetid)} å lese. <a href="${esc(b.lang)}">Les hele boka →</a></p>` : ""}
       ${PLATTFORM && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">Les gratis utdrag</a>` : ""}
     </div>
     ${VIS_MANUS && b.manus ? `<section class="reader" id="reader" hidden aria-label="Boka"></section>` : ""}`;
