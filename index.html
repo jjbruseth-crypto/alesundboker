@@ -87,6 +87,9 @@ a { color: var(--verdigris); }
 .tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--verdigris); }
 .tabs .fjordlink { margin-left: auto; align-self: center; padding-bottom: .6rem; font: 400 .85rem/1.2 var(--mono); color: var(--verdigris); text-decoration: none; letter-spacing: .04em; }
 .tabs .fjordlink:hover { text-decoration: underline; }
+.gratisboks { margin-top: 1rem; }
+.fordeler { margin: .25rem 0 1rem 1.1rem; padding: 0; }
+.fordeler li { margin: .15rem 0; }
 .fanenotat { margin: -0.75rem 0 1.5rem; font: italic 400 1.05rem/1.4 var(--body); color: var(--ink-soft); }
 .subbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding-block: 1.25rem 2rem; }
 .subtabs { display: flex; flex-wrap: wrap; gap: .35rem; }
@@ -253,9 +256,15 @@ dialog::backdrop { background: rgba(10, 25, 30, .6); }
     <div>
       <span class="coords mono">62°28′N 6°09′Ø · Ålesund</span>
       <h1>Korte bøker fra <em>Ålesund</em> og Sunnmøre</h1>
-      <p>Flanerier, humor, krim, sakprosa og biografier. Hver bok koster kr&nbsp;149, eller du kan abonnere og få alle.</p>
+      <p>Flanerier, humor, krim, sakprosa og biografier. Med et abonnement får du alle bøkene, og nye bøker hver 14. dag.</p>
+      <div class="tilbud gratisboks">
+        <p class="tilbud-pris"><strong>Gratis: Ålesund kommune-trilogien</strong></p>
+        <p><em>En svært omstendelig kjærlighetserklæring</em> – tre bøker om menneskene som holder byen i gang, om bystyret og om rådhuset. Les alle tre gratis. Du trenger bare å legge igjen e-postadressen din.</p>
+        <a class="btn tilbud-knapp" href="#katalog" data-u-goto="kommune">Les trilogien gratis</a>
+      </div>
       <div class="tilbud">
-        <p class="tilbud-pris"><strong>Abonnement kr&nbsp;288</strong> for ett år</p>
+        <p class="tilbud-pris"><strong>Abonnement kr&nbsp;<span data-abopris>248</span></strong> for ett år</p>
+        <p class="tilbud-tidlig" data-tidlig><strong>Lanseringspris:</strong> kr&nbsp;248 for et helt år hvis du abonnerer før 1. februar. Deretter kr&nbsp;399.</p>
         <p>Du får tilgang til alle bøkene som ligger i biblioteket nå, og nye bøker som kommer ut i løpet av abonnementsåret. Året regnes fra dagen du betaler. Blant bøkene som kommer i 2027: Ålesunds nye historie bind 2 (1. februar) og bind 3 (15. juni), <em>Tangotrøyene</em> – historien om AaFK (1. mars), flanerisamlingen <em>68</em> (1. juni) og mange flere.</p>
         <p class="tilbud-garanti">Pengene tilbake innen 14 dager hvis du ikke er fornøyd.</p>
         <a class="btn tilbud-knapp" id="abonnerKnapp" href="/kjop?produkt=abonnement" hidden>Kjøp abonnement</a>
@@ -280,7 +289,7 @@ dialog::backdrop { background: rgba(10, 25, 30, .6); }
     <div>
       <p>Alle bøkene her er skrevet av John John Bruseth, og alle handler om Ålesund og Sunnmøre: byen, folket, havet og historien.</p>
       <p>Det kommer en ny Ålesundbok hver 14. dag gjennom hele 2027. Meld deg på nyhetsbrevet, så får du beskjed hver gang en ny bok kommer ut.</p>
-      <p>Hver bok koster kr&nbsp;149. Et abonnement koster kr&nbsp;288 for ett år, regnet fra dagen du betaler, og gir deg alle bøkene i biblioteket og nye bøker som kommer ut i løpet av abonnementsåret. Er du ikke fornøyd, får du pengene tilbake innen 14 dager.</p>
+      <p>Et abonnement koster kr&nbsp;399 for ett år, regnet fra dagen du betaler. Abonnerer du før 1. februar 2027, betaler du bare kr&nbsp;248 for det første året. Du får alle bøkene i biblioteket og nye bøker som kommer ut i løpet av abonnementsåret. Er du ikke fornøyd, får du pengene tilbake innen 14 dager.</p>
     </div>
   </section>
 </div>
@@ -289,7 +298,8 @@ dialog::backdrop { background: rgba(10, 25, 30, .6); }
   <div class="in">
     <div>
       <h2>Få beskjed om nye bøker</h2>
-      <p>Legg igjen e-postadressen din, så får du beskjed når nye bøker kommer ut, og et ukentlig sitat om, for og med Ålesund og ålesundere.</p>
+      <p>Legg igjen e-postadressen din, så får du nyhetsbrevet:</p>
+      <ul class="fordeler"><li>Et nytt flaneri fra Ålesund hver uke</li><li>Beskjed når nye bøker legges ut</li><li>Annet spontant Ålesund-stoff</li></ul>
     </div>
     <form class="signup" data-signup>
       <input type="email" id="email-bottom" name="email" required placeholder="din@epost.no" aria-label="E-postadresse">
@@ -309,8 +319,9 @@ dialog::backdrop { background: rgba(10, 25, 30, .6); }
 <dialog id="welcome" aria-labelledby="welTitle">
   <div class="wel">
     <span class="coords mono">Velkommen</span>
-    <h2 id="welTitle">Vil du vite når neste bok kommer?</h2>
-    <p>Legg igjen e-postadressen din, så får du beskjed hver gang en ny bok kommer ut, og et ukentlig sitat om, for og med Ålesund og ålesundere.</p>
+    <h2 id="welTitle">Den ultimate Ålesundsiden</h2>
+    <p>Legg igjen e-postadressen din, så får du nyhetsbrevet:</p>
+    <ul class="fordeler"><li>Et nytt flaneri fra Ålesund hver uke</li><li>Beskjed når nye bøker legges ut</li><li>Annet spontant Ålesund-stoff</li></ul>
     <form class="signup" data-signup>
       <input type="email" id="email-welcome" name="email" required placeholder="din@epost.no" aria-label="E-postadresse">
       <button class="btn" type="submit">Meld meg på</button>
@@ -331,8 +342,11 @@ dialog::backdrop { background: rgba(10, 25, 30, .6); }
    ============================================================ */
 const FORFATTER = "John John Bruseth";
 const PRIS = 149;
+// Bare abonnement, ikke enkeltsalg. Lanseringspris før 1. februar 2027.
+const ENKELTSALG = false;
+const ABO_PRIS = new Date() < new Date("2027-02-01T00:00:00+01:00") ? 248 : 399;
 // Adressen påmeldingene sendes til (fra nyhetsbrevtjenesten). Tom = ikke koblet ennå.
-const NYHETSBREV_URL = "";
+const NYHETSBREV_URL = document.documentElement.dataset.plattform === "1" ? "/api/nyhetsbrev" : "";
 // true = prototype: kjøp og påmelding vises som demo, ingenting lagres eller betales.
 const PROTOTYPE = false;
 // true når siden kjører i den nye løsningen (alesundboker.no) med innlogging og lesing
@@ -352,6 +366,9 @@ const VIS_FJORDLENKE = false;
    Format: [underfane, tittel, (valgfritt) starten på undertittelen]
    ============================================================ */
 const LANSERING = [
+  ["kommune", "Ålesund kommune"],
+  ["kommune", "Ordfører, jeg har et spørsmål"],
+  ["kommune", "Rådhuset"],
   ["aafk", "Vi skulle bare på kamp"],
   ["aafk", "Vi skulle bare følge laget"],
   ["aafk", "Supporterne del 1"],
@@ -379,13 +396,13 @@ const LANSERING = [
 const KOMMER = {};
 // Kort tekst over bøkene i en underfane
 const FANENOTAT = { serier: "Bind 2 kommer 1. februar og bind 3 15. juni. Bind 4 kommer senere i 2027." };
-const UNDER = { romaner: "Romaner", flanerier: "Flanerisamlinger", krim: "Ålesundkrim", sakprosa: "Sakprosa", biografier: "Biografier", serier: "Ålesunds nye historie", selvutvikling: "Selvutvikling", univers: "JJ's Univers", kin: "KIN Kvinner", aafk: "AaFK-bøker", sunnmoringer: "Sunnmøringer", kvinner: "Kvinnebøker" };
+const UNDER = { kommune: "Ålesund kommune-trilogien", romaner: "Romaner", flanerier: "Flanerisamlinger", krim: "Ålesundkrim", sakprosa: "Sakprosa", biografier: "Biografier", serier: "Ålesunds nye historie", selvutvikling: "Selvutvikling", univers: "JJ's Univers", kin: "KIN Kvinner", aafk: "AaFK-bøker", sunnmoringer: "Sunnmøringer", kvinner: "Kvinnebøker" };
 // Navn som er annerledes under Andre bøker
 const UNDER_ANDRE = { krim: "Krim" };
 // Underfaner som bare finnes under én hovedfane
-const BARE = { univers: "andre", kin: "alesund", aafk: "alesund", sunnmoringer: "alesund", kvinner: "alesund" };
+const BARE = { kommune: "alesund", univers: "andre", kin: "alesund", aafk: "alesund", sunnmoringer: "alesund", kvinner: "alesund" };
 const navn = (h, k) => (h === "andre" && UNDER_ANDRE[k]) || UNDER[k];
-const KODE = { alesund: "ÅL", andre: "AN", flanerier: "FLA", krim: "KRI", sakprosa: "SAK", biografier: "BIO", serier: "SER", romaner: "ROM", selvutvikling: "SEL", univers: "JJU", kin: "KIN", aafk: "AFK", sunnmoringer: "SUN", kvinner: "KVI" };
+const KODE = { kommune: "KOM", alesund: "ÅL", andre: "AN", flanerier: "FLA", krim: "KRI", sakprosa: "SAK", biografier: "BIO", serier: "SER", romaner: "ROM", selvutvikling: "SEL", univers: "JJU", kin: "KIN", aafk: "AFK", sunnmoringer: "SUN", kvinner: "KVI" };
 
 /* ============================================================
    BØKENE. Ny bok = kopier en blokk og fyll ut.
@@ -401,6 +418,33 @@ const KODE = { alesund: "ÅL", andre: "AN", flanerier: "FLA", krim: "KRI", sakpr
    eksempel: true = plassholder, fjernes når ekte bøker legges inn
    ============================================================ */
 let BOKER = [
+  { tittel: "Ålesund kommune", undertittel: "En svært omstendelig kjærlighetserklæring · Bok 1", hoved: "alesund", under: "kommune", gratis: true,
+    manus: "kjaerlighetserklaering-1.html", serie: "Ålesund kommune-trilogien, bok 1 av 3",
+    sitat: "Ålesund har fjell, hav, sund, broer, øyer, jugendstil og en befolkning som gjennom generasjoner har utviklet en bemerkelsesverdig evne til å mene at ting kunne vært organisert litt bedre. Særlig parkering.",
+    omslagssitat: "Det var ennå mørkt i Ålesund da en renholder begynte å vaske et gulv.",
+    teaser: `«Jeg fortalte at jeg skulle skrive en bok om alle som arbeidet i kommunen. Hun stanset moppen. – Alle?»
+
+Hjemme på kjøkkenet hadde det vært en vakker tanke. Så går han ut i byen han er så glad i, med lange vadefuglbein og altfor store fortenner, for å møte menneskene som holder Ålesund i gang: renholderen som vasker gulvet før noen har rukket å klage, og alle de andre som gjør jobben sin mens resten av byen mener at ting kunne vært organisert litt bedre.
+
+Første bok i Ålesund kommune-trilogien. Til menneskene som holder byen i gang.` },
+  { tittel: "Ordfører, jeg har et spørsmål", undertittel: "En svært omstendelig kjærlighetserklæring · Bok 2", hoved: "alesund", under: "kommune", gratis: true,
+    manus: "kjaerlighetserklaering-2.html", serie: "Ålesund kommune-trilogien, bok 2 av 3",
+    sitat: "Ordfører, jeg fremmer forslag om at vi utsetter spørsmålet om hva vi stemmer over.",
+    omslagssitat: "Forslaget fikk flertall.",
+    teaser: `«Det jeg ikke skrev i boken om kommunen, var at jeg en gang har sittet i Ålesund bystyre.»
+
+Han var vararepresentant, en form for tillit som ligner på å være reservehjul. Ingen ønsker egentlig å bruke deg, men når det først skjer, forventes det at du fungerer. Sakspapirene skulle være ti–tolv sider. Det var et bibliotek. Så begynner sak 47.
+
+Andre bok i Ålesund kommune-trilogien. Til dem som prøver å styre byen.` },
+  { tittel: "Rådhuset", undertittel: "En svært omstendelig kjærlighetserklæring · Bok 3", hoved: "alesund", under: "kommune", gratis: true,
+    manus: "kjaerlighetserklaering-3.html", serie: "Ålesund kommune-trilogien, bok 3 av 3",
+    sitat: "De gravde vekk en bakke for å få plass til en kommune.",
+    omslagssitat: "Det er det eneste stedet i hele rådhuset der ingenting haster.",
+    teaser: `Det sto en haug her. Rønneberghaugen het den. I 1970-årene bestemte byen seg for at den trengte et hus å styre seg selv fra, og at huset skulle stå akkurat der haugen sto. Så de fjernet den.
+
+Fra arkivet i kjelleren til taket i niende etasje: en bok om huset Ålesund blir styrt fra, og om dem som vasker, fikser, venter og går hjem fra det en fredag ettermiddag.
+
+Tredje bok i Ålesund kommune-trilogien. Til huset de gjør det i.` },
   { tittel: "Astrid Overaa", undertittel: "En flaneribiografi", hoved: "alesund", under: "biografier",
     omslag: "astrid-overaa.webp", manus: "astrid-overaa.html", farge: "#f4f2ee", tekstfarge: "#9b0a0a",
     sitat: "Første gang jeg så Astrid Overaa, sto hun og slikket på en kjærlighet.",
@@ -1524,7 +1568,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } },
                 set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
-let hoved = "alesund", under = "biografier";
+let hoved = "alesund", under = "kommune";
 
 BOKER.forEach(b => {
   const like = BOKER.filter(x => x.hoved === b.hoved && x.under === b.under);
@@ -1534,7 +1578,7 @@ BOKER.forEach(b => {
 // Omslaget tegnes likt for alle bøker. Bare fargen følger kategorien.
 // Klare, rene farger per kategori (alle har god nok kontrast mot den lyse omslagsbakgrunnen)
 const KATFARGE = { biografier: "#8338ec", krim: "#1d4ed8", romaner: "#d62839", flanerier: "#0f9d58",
-  serier: "#0077b6", selvutvikling: "#9d4edd", univers: "#0a84c6", sakprosa: "#00897b", kin: "#c2185b", aafk: "#e06f00", sunnmoringer: "#2a9d8f", kvinner: "#c2185b" };
+  serier: "#0077b6", kommune: "#1b4965", selvutvikling: "#9d4edd", univers: "#0a84c6", sakprosa: "#00897b", kin: "#c2185b", aafk: "#e06f00", sunnmoringer: "#2a9d8f", kvinner: "#c2185b" };
 // Enkeltbøker kan ha egen farge (kfarge), f.eks. hver del av Ålesunds nye historie
 const katfarge = b => b.kfarge || KATFARGE[b.under] || "#2c4a52";
 // Ekstra linjefarge for enkelte kategorier (AaFK: oransje tittel, blå linje)
@@ -1597,7 +1641,7 @@ function renderGrid() {
       <span class="meta">
         <span class="callno">${b.nr}</span>
         <strong>${esc(b.tittel)}${b.undertittel ? `<span style="font-weight:400;color:var(--ink-soft)"> · ${esc(b.undertittel)}</span>` : ""}${b.eksempel ? '<span class="tag">Eksempel</span>' : ""}</strong>
-        <span class="row"><span>${esc(navn(b.hoved, b.under))}</span><span class="price">${KOMMER[b.tittel] ? esc(KOMMER[b.tittel]) : `kr ${PRIS}`}</span></span>
+        <span class="row"><span>${esc(navn(b.hoved, b.under))}</span><span class="price">${KOMMER[b.tittel] ? esc(KOMMER[b.tittel]) : b.gratis ? "Gratis" : ENKELTSALG ? `kr ${PRIS}` : "I abonnementet"}</span></span>
         ${agn(b) ? `<span class="hook">«${esc(agn(b))}»</span>` : ""}
         ${b.lesetid ? `<span class="lesetid">Kort utgave · ${esc(b.lesetid)}</span>` : ""}
         <span class="more">Les mer om boka →</span>
@@ -1609,7 +1653,7 @@ function renderGrid() {
   e.innerHTML = q
     ? `<strong>Ingen treff</strong>Ingen bøker har «${esc(q)}» i tittelen.`
     : `<strong>Kommer snart</strong>Det er ingen bøker under ${esc(navn(hoved, under))} ennå. <button type="button" data-goto="nyhetsbrev">Få beskjed når de kommer.</button>`;
-  $("#count").textContent = `${BOKER.length} bøker · kr ${PRIS} per bok`;
+  $("#count").textContent = ENKELTSALG ? `${BOKER.length} bøker · kr ${PRIS} per bok` : `${BOKER.length} bøker · abonnement kr ${ABO_PRIS} for ett år`;
 }
 
 function checkoutHTML(b) {
@@ -1647,7 +1691,10 @@ function openBook(i) {
         ${b.fakta ? `<dt>Om</dt><dd>${esc(b.fakta)}</dd>` : ""}
       </dl>
       <div class="buy">
-        ${KOMMER[b.tittel] ? `<span class="big">${esc(KOMMER[b.tittel])}</span>` : `<span class="big">kr ${PRIS}</span>
+        ${KOMMER[b.tittel] ? `<span class="big">${esc(KOMMER[b.tittel])}</span>`
+        : b.gratis ? `<span class="big">Gratis</span>${PLATTFORM ? `<a class="btn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">Les hele boka gratis</a>` : `<span class="callno">Åpnes 21. desember</span>`}`
+        : !ENKELTSALG ? `<span class="big">I abonnementet</span>${PLATTFORM ? `<a class="btn" href="/kjop?produkt=abonnement">Abonner for kr ${ABO_PRIS}</a>` : ""}`
+        : `<span class="big">kr ${PRIS}</span>
         ${b.kjop ? `<a class="btn" href="${esc(b.kjop)}" target="_blank" rel="noopener">Kjøp boka</a>`
           : PROTOTYPE ? `<button class="btn" type="button" id="buyBtn">Kjøp boka</button>`
           : PLATTFORM && b.manus && !b.manus.includes("/") ? `<a class="btn" href="/kjop?produkt=bok:${esc(b.manus.replace(/\.html$/, ""))}">Kjøp boka</a>`
@@ -1656,7 +1703,7 @@ function openBook(i) {
       ${PROTOTYPE && !b.kjop ? checkoutHTML(b) : ""}
       ${VIS_MANUS && b.manus ? `<button class="btn ghost readbtn" type="button" id="readBtn">Les boka</button>` : ""}
       ${b.lang ? `<p class="langboks">Vil du ha hele boka? Den lange utgaven tar ${esc(b.langLesetid)} å lese. <a href="${esc(b.lang)}">Les hele boka →</a></p>` : ""}
-      ${PLATTFORM && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">Les gratis utdrag</a>` : ""}
+      ${PLATTFORM && !b.gratis && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">Les gratis utdrag</a>` : ""}
     </div>
     ${VIS_MANUS && b.manus ? `<section class="reader" id="reader" hidden aria-label="Boka"></section>` : ""}`;
   $("#dlg").showModal();
@@ -1713,8 +1760,9 @@ document.querySelectorAll("[data-signup]").forEach(form => form.addEventListener
     return;
   }
   try {
-    await fetch(NYHETSBREV_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams({ email }) });
-    msg.textContent = "Takk! Du får en e-post for å bekrefte påmeldingen.";
+    const res = await fetch(NYHETSBREV_URL, { method: "POST", body: new URLSearchParams({ email }) });
+    if (!res.ok) throw new Error();
+    msg.textContent = "Takk! Du er påmeldt nyhetsbrevet.";
     form.reset();
     store.set("nyhetsbrev", "pameldt");
     setTimeout(() => $("#welcome").open && $("#welcome").close(), 2200);
@@ -1743,6 +1791,9 @@ $(".close").addEventListener("click", () => $("#dlg").close());
 $("#dlg").addEventListener("click", e => { if (e.target.id === "dlg") $("#dlg").close(); });
 $("#q").addEventListener("input", renderGrid);
 
+document.querySelectorAll("[data-abopris]").forEach(e => e.textContent = ABO_PRIS);
+document.querySelectorAll("[data-tidlig]").forEach(e => e.hidden = ABO_PRIS !== 248);
+document.querySelectorAll("[data-u-goto]").forEach(a => a.addEventListener("click", () => { hoved = "alesund"; under = a.dataset.uGoto; renderTabs(); renderGrid(); }));
 if (PLATTFORM) { $("#toppnav").insertAdjacentHTML("beforeend", `<a href="/min-side">Min side</a>`); $("#abonnerKnapp").hidden = false; $("#protoBar").hidden = true; }
 renderShelf(); renderTabs(); renderGrid();
 // Stripa øverst vises alltid: «Kjøp åpnes snart»
