@@ -396,13 +396,13 @@ const LANSERING = [
 const KOMMER = {};
 // Kort tekst over bøkene i en underfane
 const FANENOTAT = { serier: "Bind 2 kommer 1. februar og bind 3 15. juni. Bind 4 kommer senere i 2027." };
-const UNDER = { kommune: "Ålesund kommune-trilogien", romaner: "Romaner", flanerier: "Flanerisamlinger", krim: "Ålesundkrim", sakprosa: "Sakprosa", biografier: "Biografier", serier: "Ålesunds nye historie", selvutvikling: "Selvutvikling", univers: "JJ's Univers", kin: "KIN Kvinner", aafk: "AaFK-bøker", sunnmoringer: "Sunnmøringer", kvinner: "Kvinnebøker" };
+const UNDER = { kommune: "Ålesund kommune-trilogien", romaner: "Romaner", enkeltflanerier: "Enkeltstående flanerier", flanerier: "Flanerisamlinger", krim: "Ålesundkrim", sakprosa: "Sakprosa", biografier: "Biografier", serier: "Ålesunds nye historie", selvutvikling: "Selvutvikling", univers: "JJ's Univers", kin: "KIN Kvinner", aafk: "AaFK-bøker", sunnmoringer: "Sunnmøringer", kvinner: "Kvinnebøker" };
 // Navn som er annerledes under Andre bøker
 const UNDER_ANDRE = { krim: "Krim" };
 // Underfaner som bare finnes under én hovedfane
-const BARE = { kommune: "alesund", univers: "andre", kin: "alesund", aafk: "alesund", sunnmoringer: "alesund", kvinner: "alesund" };
+const BARE = { kommune: "alesund", enkeltflanerier: "alesund", univers: "andre", kin: "alesund", aafk: "alesund", sunnmoringer: "alesund", kvinner: "alesund" };
 const navn = (h, k) => (h === "andre" && UNDER_ANDRE[k]) || UNDER[k];
-const KODE = { kommune: "KOM", alesund: "ÅL", andre: "AN", flanerier: "FLA", krim: "KRI", sakprosa: "SAK", biografier: "BIO", serier: "SER", romaner: "ROM", selvutvikling: "SEL", univers: "JJU", kin: "KIN", aafk: "AFK", sunnmoringer: "SUN", kvinner: "KVI" };
+const KODE = { kommune: "KOM", enkeltflanerier: "ENK", alesund: "ÅL", andre: "AN", flanerier: "FLA", krim: "KRI", sakprosa: "SAK", biografier: "BIO", serier: "SER", romaner: "ROM", selvutvikling: "SEL", univers: "JJU", kin: "KIN", aafk: "AFK", sunnmoringer: "SUN", kvinner: "KVI" };
 
 /* ============================================================
    BØKENE. Ny bok = kopier en blokk og fyll ut.
@@ -1578,7 +1578,7 @@ BOKER.forEach(b => {
 // Omslaget tegnes likt for alle bøker. Bare fargen følger kategorien.
 // Klare, rene farger per kategori (alle har god nok kontrast mot den lyse omslagsbakgrunnen)
 const KATFARGE = { biografier: "#8338ec", krim: "#1d4ed8", romaner: "#d62839", flanerier: "#0f9d58",
-  serier: "#0077b6", kommune: "#1b4965", selvutvikling: "#9d4edd", univers: "#0a84c6", sakprosa: "#00897b", kin: "#c2185b", aafk: "#e06f00", sunnmoringer: "#2a9d8f", kvinner: "#c2185b" };
+  serier: "#0077b6", kommune: "#1b4965", enkeltflanerier: "#2a9d8f", selvutvikling: "#9d4edd", univers: "#0a84c6", sakprosa: "#00897b", kin: "#c2185b", aafk: "#e06f00", sunnmoringer: "#2a9d8f", kvinner: "#c2185b" };
 // Enkeltbøker kan ha egen farge (kfarge), f.eks. hver del av Ålesunds nye historie
 const katfarge = b => b.kfarge || KATFARGE[b.under] || "#2c4a52";
 // Ekstra linjefarge for enkelte kategorier (AaFK: oransje tittel, blå linje)
@@ -1703,7 +1703,7 @@ function openBook(i) {
       ${PROTOTYPE && !b.kjop ? checkoutHTML(b) : ""}
       ${VIS_MANUS && b.manus ? `<button class="btn ghost readbtn" type="button" id="readBtn">Les boka</button>` : ""}
       ${b.lang ? `<p class="langboks">Vil du ha hele boka? Den lange utgaven tar ${esc(b.langLesetid)} å lese. <a href="${esc(b.lang)}">Les hele boka →</a></p>` : ""}
-      ${PLATTFORM && !b.gratis && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">Les gratis utdrag</a>` : ""}
+      ${PLATTFORM && !b.gratis && b.under !== "enkeltflanerier" && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">${b.under === "flanerier" ? "Les første flaneri gratis" : "Les gratis utdrag"}</a>` : ""}
     </div>
     ${VIS_MANUS && b.manus ? `<section class="reader" id="reader" hidden aria-label="Boka"></section>` : ""}`;
   $("#dlg").showModal();
