@@ -265,7 +265,7 @@ dialog::backdrop { background: rgba(10, 25, 30, .6); }
       <div class="tilbud">
         <p class="tilbud-pris"><strong>Abonnement kr&nbsp;<span data-abopris>248</span></strong> for ett år</p>
         <p class="tilbud-tidlig" data-tidlig><strong>Lanseringspris:</strong> kr&nbsp;248 for et helt år hvis du abonnerer før 1. februar. Deretter kr&nbsp;399.</p>
-        <p>Du får tilgang til alle bøkene som ligger i biblioteket nå, og nye bøker som kommer ut i løpet av abonnementsåret. Året regnes fra dagen du betaler. Blant bøkene som kommer i 2027: <em>Fra stjernestøv til astronaut</em> bind 2 (26. februar) og bind 3 (24. april), og en ny del av <em>Ålesunds nye historie</em> omtrent hver måned gjennom hele året.</p>
+        <p>Du får tilgang til alle bøkene som ligger i biblioteket nå, og nye bøker som kommer ut i løpet av abonnementsåret. Året regnes fra dagen du betaler. Blant bøkene som kommer i 2027: <em>Fra stjernestøv til astronaut</em> bind 2 (26. februar) og bind 3 (24. april), og en ny del av <em>Ålesunds nye historie</em> annenhver måned.</p>
         <p class="tilbud-garanti">Pengene tilbake innen 14 dager hvis du ikke er fornøyd.</p>
         <a class="btn tilbud-knapp" id="abonnerKnapp" href="/kjop?produkt=abonnement" hidden>Kjøp abonnement</a>
       </div>
@@ -386,7 +386,7 @@ const MND = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "augus
 const ikkeUte = b => b.utgis && new Date() < new Date(b.utgis + "T00:00:00+01:00");
 const kommer = b => KOMMER[b.tittel] || (ikkeUte(b) ? (([y, m, d]) => `Kommer ${+d}. ${MND[m - 1]}${+y > 2027 ? " " + y : ""}`)(b.utgis.split("-")) : "");
 // Kort tekst over bøkene i en underfane
-const FANENOTAT = { serier: "Ti deler i fire bind. Del 1 er ute nå, og en ny del kommer omtrent hver måned. Den siste kommer 18. desember 2027.", kvinner: "Bind 2 kommer 26. februar og bind 3 24. april." };
+const FANENOTAT = { serier: "Ti deler i fire bind. Del 1 er ute nå, og en ny del kommer annenhver måned. Den siste kommer 22. juli 2028.", kvinner: "Bind 2 kommer 26. februar og bind 3 24. april." };
 const UNDER = { kommune: "Ålesund kommune-trilogien", romaner: "Romaner", enkeltflanerier: "Enkeltstående flanerier", flanerier: "Flanerisamlinger", krim: "Ålesundkrim", sakprosa: "Sakprosa", biografier: "Biografier", serier: "Ålesunds nye historie", selvutvikling: "Selvutvikling", univers: "JJ's Univers", kin: "KIN Kvinner", aafk: "AaFK-bøker", sunnmoringer: "Sunnmøringer", kvinner: "Kvinnebøker" };
 // Navn som er annerledes under Andre bøker
 const UNDER_ANDRE = { krim: "Krim" };
@@ -993,7 +993,7 @@ Andre del av bind 1, Sundet, fra 1093 til 1184. ÅLESUNDS NYE HISTORIE er tusen 
     teaser: `En torsk som skal til kongen, men ikke kommer gjennom døra. En prest som mister ordene ved en barneseng. En gutt på fire som krever skatt med en geit. Mellom 1194 og 1226 skifter Norge konger like ofte som Borgund skifter mening, mens Stuen holder åpent, skjærer hakk i gjeldsfjøla og lar ingen slippe unna regningen. Ikke engang døden.
 
 Tredje siste del av bind 1, Sundet, fra 1194 til 1226. ÅLESUNDS NYE HISTORIE er tusen år med misunnelse, storhet, sladder og andre sunnmørske naturressurser. Det meste er nesten sant. Resten er fra Ålesund.` },
-  { utgis: "2027-06-19", tittel: "Ålesunds nye historie", undertittel: "Bind 2 · Del 1 · Handelsstedet 1228–1274", hoved: "alesund", under: "serier",
+  { utgis: "2027-07-17", tittel: "Ålesunds nye historie", undertittel: "Bind 2 · Del 1 · Handelsstedet 1228–1274", hoved: "alesund", under: "serier",
     manus: "alesunds-nye-historie-2-del-1.html",
     lesetid: "ca. 2 timer",
     serie: "Ålesunds nye historie, bind 2, del 1 av 3",
@@ -1003,7 +1003,7 @@ Tredje siste del av bind 1, Sundet, fra 1194 til 1226. ÅLESUNDS NYE HISTORIE er
     teaser: `Borgund i 1228: En sjøsyk handelsmann selger den samme fisken to ganger, og ingen av dem er fanget. Så kommer en tysker med en låst kiste, en kroning druknet i regn og en druknet mann som kommer gående inn midt i sin egen minnestund. På Stuen vokser Astrid opp med fem fedre og en mor som ikke sier navnet. Ennå.
 
 Første del av bind 2, Handelsstedet, fra 1228 til 1274. ÅLESUNDS NYE HISTORIE er tusen år med misunnelse, storhet, sladder og andre sunnmørske naturressurser. Det meste er nesten sant. Resten er fra Ålesund.` },
-  { utgis: "2027-07-17", tittel: "Ålesunds nye historie", undertittel: "Bind 2 · Del 2 · Handelsstedet 1276–1371", hoved: "alesund", under: "serier",
+  { utgis: "2027-09-18", tittel: "Ålesunds nye historie", undertittel: "Bind 2 · Del 2 · Handelsstedet 1276–1371", hoved: "alesund", under: "serier",
     manus: "alesunds-nye-historie-2-del-2.html",
     lesetid: "ca. 2 timer",
     serie: "Ålesunds nye historie, bind 2, del 2 av 3",
@@ -1013,7 +1013,7 @@ Første del av bind 2, Handelsstedet, fra 1228 til 1274. ÅLESUNDS NYE HISTORIE 
     teaser: `En kvinne reiser til Bergen for å stille faren til ansvar og kommer med en torsk. Sju menn holder møte på en stein til floa tar vedtakene. En far bygger mur mot datteren, og vinden er uenig. Så kommer september 1349, og en tømrer trenger treverket i sin egen dør.
 
 Andre del av bind 2, Handelsstedet, fra 1276 til 1371. ÅLESUNDS NYE HISTORIE er tusen år med misunnelse, storhet, sladder og andre sunnmørske naturressurser. Det meste er nesten sant. Resten er fra Ålesund.` },
-  { utgis: "2027-08-21", tittel: "Ålesunds nye historie", undertittel: "Bind 2 · Del 3 · Handelsstedet 1387–1520", hoved: "alesund", under: "serier",
+  { utgis: "2027-11-20", tittel: "Ålesunds nye historie", undertittel: "Bind 2 · Del 3 · Handelsstedet 1387–1520", hoved: "alesund", under: "serier",
     manus: "alesunds-nye-historie-2-del-3.html",
     lesetid: "ca. 1,5 timer",
     serie: "Ålesunds nye historie, bind 2, del 3 av 3",
@@ -1023,7 +1023,7 @@ Andre del av bind 2, Handelsstedet, fra 1276 til 1371. ÅLESUNDS NYE HISTORIE er
     teaser: `Tre kongeriker blir ett, og på Borgund heter grisen Sverige. Når Bergen brenner, redder Eiliv feil dør. Sundet kjøper framtiden for en halv tønne sild og prøver å gjøre sjøen dypere med spader. Til slutt legges Borgund ned. Ingen møter opp.
 
 Tredje siste del av bind 2, Handelsstedet, fra 1387 til 1520. ÅLESUNDS NYE HISTORIE er tusen år med misunnelse, storhet, sladder og andre sunnmørske naturressurser. Det meste er nesten sant. Resten er fra Ålesund.` },
-  { utgis: "2027-09-18", tittel: "Ålesunds nye historie", undertittel: "Bind 3 · Del 1 · Sundet som ville bli by 1515–1673", hoved: "alesund", under: "serier",
+  { utgis: "2028-01-22", tittel: "Ålesunds nye historie", undertittel: "Bind 3 · Del 1 · Sundet som ville bli by 1515–1673", hoved: "alesund", under: "serier",
     manus: "alesunds-nye-historie-3-del-1.html",
     lesetid: "ca. 2 timer",
     serie: "Ålesunds nye historie, bind 3, del 1 av 2",
@@ -1033,7 +1033,7 @@ Tredje siste del av bind 2, Handelsstedet, fra 1387 til 1520. ÅLESUNDS NYE HIST
     teaser: `Våren 1515 prøver Knut Erlendsson å selge sundet. Det ligger under vann. Siden bor 147 mennesker i et hus med plass til seks, og når Oslo brenner, vil Tollef flytte Ålesund tre alen mot venstre. Krigen skal ha én soldat og får fire mødre. Eneveldet varer i elleve minutter.
 
 Første del av bind 3, Sundet som ville bli by, fra 1515 til 1673. ÅLESUNDS NYE HISTORIE er tusen år med misunnelse, storhet, sladder og andre sunnmørske naturressurser. Det meste er nesten sant. Resten er fra Ålesund.` },
-  { utgis: "2027-10-16", tittel: "Ålesunds nye historie", undertittel: "Bind 3 · Del 2 · Sundet som ville bli by 1678–1800", hoved: "alesund", under: "serier",
+  { utgis: "2028-03-18", tittel: "Ålesunds nye historie", undertittel: "Bind 3 · Del 2 · Sundet som ville bli by 1678–1800", hoved: "alesund", under: "serier",
     manus: "alesunds-nye-historie-3-del-2.html",
     lesetid: "ca. 2 timer",
     serie: "Ålesunds nye historie, bind 3, del 2 av 2",
@@ -1043,7 +1043,7 @@ Første del av bind 3, Sundet som ville bli by, fra 1515 til 1673. ÅLESUNDS NYE
     teaser: `Ei geit spiser et forsikringsselskap, et brev bruker tjuetre år på å komme fram, og en krig stanses av tjuefire venstrestøvler. Ålesund lærer å lese og angrer på det. Tre tusen mann kommer til Borgundfjorden, og ingen har husket toalettene. Når Norge telles, mangler Ålesund én.
 
 Andre siste del av bind 3, Sundet som ville bli by, fra 1678 til 1800. ÅLESUNDS NYE HISTORIE er tusen år med misunnelse, storhet, sladder og andre sunnmørske naturressurser. Det meste er nesten sant. Resten er fra Ålesund.` },
-  { utgis: "2027-11-20", tittel: "Ålesunds nye historie", undertittel: "Bind 4 · Del 1 · Byen som skulle bli noe 1801–1871", hoved: "alesund", under: "serier",
+  { utgis: "2028-05-20", tittel: "Ålesunds nye historie", undertittel: "Bind 4 · Del 1 · Byen som skulle bli noe 1801–1871", hoved: "alesund", under: "serier",
     manus: "alesunds-nye-historie-4-del-1.html",
     lesetid: "ca. 2 timer",
     serie: "Ålesunds nye historie, bind 4, del 1 av 2",
@@ -1053,7 +1053,7 @@ Andre siste del av bind 3, Sundet som ville bli by, fra 1678 til 1800. ÅLESUNDS
     teaser: `I 1801 telles hvert menneske ved sundet, og hver får én linje. Sytti år senere har Ålesund ei bru, en kirke og en brannvakt som ser alt. Imellom spiser ei geit fredstraktaten, en kongekrone blir nesten brønntak, ei sølvskje går til Norges Bank med hull i, og en gammel mann mener det bør stå en benk midt på brua.
 
 Første del av bind 4, Byen som skulle bli noe, fra 1801 til 1871. ÅLESUNDS NYE HISTORIE er tusen år med misunnelse, storhet, sladder og andre sunnmørske naturressurser. Det meste er nesten sant. Resten er fra Ålesund.` },
-  { utgis: "2027-12-18", tittel: "Ålesunds nye historie", undertittel: "Bind 4 · Del 2 · Byen som skulle bli noe 1875–2026", hoved: "alesund", under: "serier",
+  { utgis: "2028-07-22", tittel: "Ålesunds nye historie", undertittel: "Bind 4 · Del 2 · Byen som skulle bli noe 1875–2026", hoved: "alesund", under: "serier",
     manus: "alesunds-nye-historie-4-del-2.html",
     lesetid: "ca. 2,5 timer",
     serie: "Ålesunds nye historie, bind 4, del 2 av 2",
