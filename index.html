@@ -369,6 +369,28 @@ const LANSERING = [
   ["kommune", "Ålesund kommune"],
   ["kommune", "Ordfører, jeg har et spørsmål"],
   ["kommune", "Rådhuset"],
+  ["enkeltflanerier", "Brillene som så alt"],
+  ["enkeltflanerier", "Historien bak På tur i Apeland"],
+  ["enkeltflanerier", "Skoletannlegen"],
+  ["enkeltflanerier", "Løvenvold kino og drøvelkontrollen"],
+  ["enkeltflanerier", "Landeruta"],
+  ["enkeltflanerier", "Å dingle"],
+  ["enkeltflanerier", "Rattkjelketur fra Fjellstua"],
+  ["enkeltflanerier", "Skøyter på Aksla"],
+  ["enkeltflanerier", "Snøballkrigen"],
+  ["enkeltflanerier", "Gamlesykehuset"],
+  ["enkeltflanerier", "Svømmehallen på Klipra"],
+  ["enkeltflanerier", "Gatepyntingen"],
+  ["enkeltflanerier", "Stuen og softisens verdenssentrum"],
+  ["enkeltflanerier", "Slinningsbålet"],
+  ["enkeltflanerier", "Milt på biblioteket"],
+  ["enkeltflanerier", "Enhåndssigarett og måsekniv"],
+  ["enkeltflanerier", "Måsesløyeren og konjakken på Polet"],
+  ["enkeltflanerier", "Cabriolet og tørrfisk"],
+  ["enkeltflanerier", "Elsparkesykkel med stiv nakke"],
+  ["enkeltflanerier", "Grovkake med utsikt"],
+  ["enkeltflanerier", "Jeg så en mann le i regnet"],
+  ["enkeltflanerier", "Fiskeren med bluetooth"],
   ["flanerier", "Åttitallet i Ålesund"],
   ["biografier", "Astrid Overaa"],
   ["biografier", "Ina Breivik"],
@@ -390,7 +412,7 @@ const ikkeUte = b => b.utgis && new Date() < new Date(b.utgis + "T00:00:00+01:00
 const kommer = b => KOMMER[b.tittel] || (ikkeUte(b) ? (([y, m, d]) => `Kommer ${+d}. ${MND[m - 1]}${+y > 2027 ? " " + y : ""}`)(b.utgis.split("-")) : "");
 // Kort tekst over bøkene i en underfane
 const FANENOTAT = { serier: "Ti deler i fire bind. Del 1 er ute nå, og en ny del kommer annenhver måned. Den siste kommer 22. juli 2028.", kvinner: "Bind 2 kommer 26. februar og bind 3 24. april.", krim: "Del 2 kommer 16. januar og del 3 13. februar.", zanzibar: "Del 2 kommer 30. januar, del 3 27. februar og del 4 27. mars." };
-const UNDER = { kommune: "Ålesund kommune-trilogien", romaner: "Romaner", enkeltflanerier: "Enkeltstående flanerier", flanerier: "Flanerisamlinger", krim: "Ålesundkrim", sakprosa: "Sakprosa", biografier: "Flaneriportretter", serier: "Ålesunds nye historie", selvutvikling: "Selvutvikling", univers: "JJ's Univers", kin: "KIN Kvinner", aafk: "AaFK-bøker", sunnmoringer: "Sunnmøringer", kvinner: "Kvinnebøker", zanzibar: "Zanzibarbøker" };
+const UNDER = { kommune: "Ålesund kommune-trilogien", romaner: "Romaner", enkeltflanerier: "Flanerier til kaffen", flanerier: "Flanerisamlinger", krim: "Ålesundkrim", sakprosa: "Sakprosa", biografier: "Flaneriportretter", serier: "Ålesunds nye historie", selvutvikling: "Selvutvikling", univers: "JJ's Univers", kin: "KIN Kvinner", aafk: "AaFK-bøker", sunnmoringer: "Sunnmøringer", kvinner: "Kvinnebøker", zanzibar: "Zanzibarbøker" };
 // Navn som er annerledes under Andre bøker
 const UNDER_ANDRE = { krim: "Krim" };
 // Underfaner som bare finnes under én hovedfane
@@ -412,6 +434,138 @@ const KODE = { zanzibar: "ZAN", kommune: "KOM", enkeltflanerier: "ENK", alesund:
    eksempel: true = plassholder, fjernes når ekte bøker legges inn
    ============================================================ */
 let BOKER = [
+  { kfarge: "#d62839", tittel: "Brillene som så alt", undertittel: "Et lite flaneri om briller, jenter og Skøyer’n", hoved: "alesund", under: "enkeltflanerier",
+    manus: "brillene-som-sa-alt.html", lesetid: "ca. 9 min",
+    omslagssitat: "Guri ventet seksti år, sendte én melding og kledde av meg hele alderdommen.",
+    teaser: `Nå diskuteres det om KI-briller bør forbys på skolen. Det er ikke noe nytt. Han innførte teknologien på Larsgården skole for omtrent seksti år siden, med et par solbriller som kunne se gjennom klær. Det sa i hvert fall han.
+
+Han husker ikke hendelsen selv. Det gjør Guri, som gikk i klassen hans. Hun ventet seksti år før hun sendte én melding.` },
+  { kfarge: "#0077b6", tittel: "Historien bak På tur i Apeland", undertittel: "Et veddemål, Brosundet og en hitliste", hoved: "alesund", under: "enkeltflanerier",
+    manus: "historien-bak-pa-tur-i-apeland.html", lesetid: "ca. 15 min",
+    omslagssitat: "Jeg har vært foran Michael Jackson på en hitliste.",
+    teaser: `Andre juledag 1982 på Mølla ved Brosundet. Han er 23 år, inngår et veddemål like før stengetid og taper. Den som taper, skal hoppe fra Hellebroa. Det er minusgrader.
+
+Historien om hvordan han kom hjem i en våt dress, skrev en sang før dagen var særlig gammel, og en tid lå foran Michael Jackson, Paul McCartney og Cyndi Lauper på hitlista.` },
+  { kfarge: "#2e7d32", tittel: "Skoletannlegen", undertittel: "Et flaneri fra Ålesund", hoved: "alesund", under: "enkeltflanerier",
+    manus: "skoletannlegen.html", lesetid: "ca. 4 min",
+    omslagssitat: "Å gå til skoletannlegen i Ålesund var ikke helsehjelp. Det var en karakterprøve.",
+    teaser: `Et spygrønt bygg på Meierikaia, tredje etasje. En lang trapp som lukter sjø, klor og ti år gamle knær, en benk med barn som later som de ikke er redde, og en pause før romnummeret som alltid er for lang.
+
+På rom 4 holder fru Langlo til. Navnet kan fremdeles få voksne menn i Ålesund til å legge tunga over jekslene.` },
+  { kfarge: "#e06f00", tittel: "Løvenvold kino og drøvelkontrollen", undertittel: "Et flaneri fra Ålesund", hoved: "alesund", under: "enkeltflanerier",
+    manus: "lovenvold-kino-og-drovelkontrollen.html", lesetid: "ca. 6 min",
+    omslagssitat: "I Ålesund fantes det tre typer autoritet: læreren, skoletannlegen og han som tok billettene på Løvenvold.",
+    teaser: `Med læreren kunne du diskutere, og med tannlegen kunne du prøve å forhandle. Men Kinofladda var ingen person. Han var et værfenomen med fløyelsstemme.
+
+Den marsen bestemmer en gjeng tiåringer seg for noe stort: De skal inn på voksenfilm. De aner ikke hva de skal se. De har bare hørt tittelen hvisket mellom to busstopp.` },
+  { kfarge: "#8338ec", tittel: "Landeruta", undertittel: "Et flaneri fra Ålesund", hoved: "alesund", under: "enkeltflanerier",
+    manus: "landeruta.html", lesetid: "ca. 6 min",
+    omslagssitat: "Stripa var antakelig det raskeste ved hele kjøretøyet.",
+    teaser: `Tok du Landeruta til byen, gikk det så sakte at du kunne stikke hjem og drikke kakao, gå baklengs til byen og likevel komme fram før bussen.
+
+Et flaneri om den grå bussen med den oransje stripa, om et system som begynte bakerst, og om folk med viktige avtaler, som gikk.` },
+  { kfarge: "#c2185b", tittel: "Å dingle", undertittel: "Et flaneri fra Ålesund", hoved: "alesund", under: "enkeltflanerier",
+    manus: "a-dingle.html", lesetid: "ca. 7 min",
+    omslagssitat: "Å dingle betydde å henge bak bussen. Ikke på bussen. Bak.",
+    teaser: `Det lar seg ikke forklare for folk utenfor byen. I konfirmasjonsselskap i Bærum ler noen, noen blir stille, og de yngste spør hvor hjelmen var.
+
+Det som i dag ville utløst en alarm, et møte og en rapport i tre eksemplarer, utløste den gangen bare vinter. Det begynte ofte på Gåseide.` },
+  { kfarge: "#00897b", tittel: "Rattkjelketur fra Fjellstua", undertittel: "Et flaneri fra Ålesund", hoved: "alesund", under: "enkeltflanerier",
+    manus: "rattkjelketur-fra-fjellstua.html", lesetid: "ca. 5 min",
+    omslagssitat: "Jeg sier ikke at det var en god idé. Det var en idé, og i Ålesund på den tiden var det som regel nok.",
+    teaser: `Rattkjelken fra Fjellstua og ned trappene delte byen i to: de som hadde kjørt, og de som ikke hadde det. Korsryggen hans kommenterer turen fremdeles, hver gang han går forbi Rollon i Byparken.
+
+En ekspedisjon uten kart og uten voksne, og uten en eneste tanke om at en trapp kanskje ikke er en kjelkes naturlige habitat.` },
+  { kfarge: "#1d3a8a", tittel: "Skøyter på Aksla", undertittel: "Et flaneri fra Ålesund", hoved: "alesund", under: "enkeltflanerier",
+    manus: "skoyter-pa-aksla.html", lesetid: "ca. 5 min",
+    omslagssitat: "Vi lærte ikke is av voksne. Vi lærte is av lyden.",
+    teaser: `Voksne sa «ikke gå utpå» og «kom inn igjen», og det er ikke undervisning. Det er støy. Så du gikk utpå med én fot, så den andre, og så kom det lille kneppet.
+
+Det var ikke en sprekk. Det var en beskjed om at fysikken nå var i forhandling. De tok det som en invitasjon.` },
+  { kfarge: "#8a6d00", tittel: "Snøballkrigen", undertittel: "En kort militærhistorie fra øvre og nedre", hoved: "alesund", under: "enkeltflanerier",
+    manus: "snoballkrigen.html", lesetid: "ca. 5 min",
+    omslagssitat: "Ryggen var en påminnelse. Ansiktet var et budskap.",
+    teaser: `Den startet aldri med en plan. Den startet med et kast som traff feil menneske på feil sted, helst i ansiktet.
+
+Historikere vil senere kalle det en lokal verdenskrig, uten diplomati og uten voksne. Utbruddet, forhandlingene, opprustningen, slaget og etterkrigstiden, fortalt av en som var der.` },
+  { kfarge: "#6d4c41", tittel: "Gamlesykehuset", undertittel: "Et flaneri fra Ålesund", hoved: "alesund", under: "enkeltflanerier",
+    manus: "gamlesykehuset.html", lesetid: "ca. 5 min",
+    omslagssitat: "Det var en tid da det å bli syk i Ålesund innebar to helsefarer. Den ene var sykdommen. Den andre var å bli sendt til Klipra.",
+    teaser: `Det gamle sykehuset oppe i bakken så ut som det selv hadde stått på venteliste for innleggelse siden mellomkrigstiden. Det knirket, skalv, trakk og dryppet.
+
+Kom du med brukket arm, måtte du først vurdere om den var brukket nok. Kunne du bevege fingrene, gikk du hjem.` },
+  { kfarge: "#d62839", tittel: "Svømmehallen på Klipra", undertittel: "Et flaneri fra Ålesund", hoved: "alesund", under: "enkeltflanerier",
+    manus: "svommehallen-pa-klipra.html", lesetid: "ca. 5 min",
+    omslagssitat: "Man badet ikke på Klipra. Man fikk midlertidig oppholdstillatelse i bademester Fyllings rike.",
+    teaser: `Blågrønt vann, ekko i veggene og lukt av klor. Det så fritt ut. Men vannet på Klipra var ikke anarki. Det var et kongerike, med bademester Fylling på tronen og badevakt Vikanes som illsint innenriksminister.
+
+Og det begynte med korknummeret. Det så uskyldig ut. Men korknummeret var skjebne.` },
+  { kfarge: "#0077b6", tittel: "Gatepyntingen", undertittel: "eller da Giskegata ribbet halve Storhaugen for å vinne ei bløtkake", hoved: "alesund", under: "enkeltflanerier",
+    manus: "gatepyntingen.html", lesetid: "ca. 6 min",
+    omslagssitat: "Byens mest pyntede gate. Bare ordene fikk voksne mennesker til å miste gangsynet.",
+    teaser: `Folk som tror at 17. mai handler om barnetog, is og pølser, har aldri bodd i en gate som skulle pyntes. I Ålesund var pyntingen krig.
+
+Rundt 15. mai begynte naboer som hilste pent hele året, å se på hverandre med smale øyne og lure på hvor de andre hadde gjemt bjørkeriset.` },
+  { kfarge: "#2e7d32", tittel: "Stuen og softisens verdenssentrum", undertittel: "Et flaneri fra Ålesund", hoved: "alesund", under: "enkeltflanerier",
+    manus: "stuen-og-softisens-verdenssentrum.html", lesetid: "ca. 12 min",
+    omslagssitat: "Stuen lå ikke i Ålesund. Ålesund lå rundt Stuen.",
+    teaser: `Noen byer har et torg. Ålesund hadde Stuen: softis, svinemør i brød og bedre etterretning enn mange offentlige kontorer. Lurte du på hva som hadde skjedd i byen, gikk du ikke til Sunnmørsposten. Du gikk til Stuen.
+
+Avisen trykket nyhetene dagen etter. Stuen serverte dem mens de ennå var varme.` },
+  { kfarge: "#e06f00", tittel: "Slinningsbålet", undertittel: "Et flaneri fra Ålesund", hoved: "alesund", under: "enkeltflanerier",
+    manus: "slinningsbalet.html", lesetid: "ca. 8 min",
+    omslagssitat: "I Ålesund får ingenting være bare det det er.",
+    teaser: `Det begynner med en helt vanlig trepall, av den typen som har mistet troen på både framtiden og logistikkbransjen. En pall har ingen store drømmer.
+
+Men så havner den på Slinningen, og da blir den første etasje i noe hele byen skal stå og se på mens det brenner.` },
+  { kfarge: "#8338ec", tittel: "Milt på biblioteket", undertittel: "Et flaneri fra Ålesund", hoved: "alesund", under: "enkeltflanerier",
+    manus: "milt-pa-biblioteket.html", lesetid: "ca. 5 min",
+    omslagssitat: "Milt hadde aldri hatt lånekort. Hun lånte ikke bøker. Hun luktet på dem.",
+    teaser: `En torsdag i november sitter han innerst på biblioteket og ser på et tomt dokument. Så kommer Milt, uten den røde kåpa, som hun aldri henger inne, og går rett til kokebøkene.
+
+Hun åpner en bok på midten, stikker nesen ned i oppslaget og setter den tilbake med ryggen ut eller ryggen inn. Ryggen inn betyr noe. Han får aldri helt vite hva.` },
+  { kfarge: "#c2185b", tittel: "Enhåndssigarett og måsekniv", undertittel: "Et flaneri fra Ålesund", hoved: "alesund", under: "enkeltflanerier",
+    manus: "enhandssigarett-og-masekniv.html", lesetid: "ca. 5 min",
+    omslagssitat: "Alle i byen kalte ham Måsesløyeren.",
+    teaser: `Halv åtte om morgenen, bak småbåthavna, under en rusten kran. En mann står med en måse i den ene hånda og en halvferdig sigarett i den andre.
+
+Ingen vet hva han egentlig heter. Han lukter mer av tang enn av dusjsåpe og går ikke med refleks, for han har instinkt.` },
+  { kfarge: "#00897b", tittel: "Måsesløyeren og konjakken på Polet", undertittel: "Et flaneri fra Ålesund", hoved: "alesund", under: "enkeltflanerier",
+    manus: "masesloyeren-og-konjakken-pa-polet.html", lesetid: "ca. 5 min",
+    omslagssitat: "Det luktet plastpose og beslutningsvegring på Polet.",
+    teaser: `Han skal bare ha én flaske rødvin til en middag hos noen han ikke kjenner godt nok. Det er den farligste kategorien av middager. Etter tre runder rundt hyllene havner han ved konjakken.
+
+Det skjer med menn på hans alder. Og der, ved brennevinet, står Måsesløyeren.` },
+  { kfarge: "#1d3a8a", tittel: "Cabriolet og tørrfisk", undertittel: "Et flaneri fra Ålesund", hoved: "alesund", under: "enkeltflanerier",
+    manus: "cabriolet-og-torrfisk.html", lesetid: "ca. 5 min",
+    omslagssitat: "Det regnet vannrett i midten av juli.",
+    teaser: `En sølvgrå cabriolet står i Kongens gate, der det ikke skal stå biler. Taket er slått helt ned, vindusviskerne går for fullt, og regnet kommer rett inn fra siden.
+
+Bak rattet sitter en mann i femtiårene med en bit tørrfisk i munnen.` },
+  { kfarge: "#8a6d00", tittel: "Elsparkesykkel med stiv nakke", undertittel: "Et flaneri fra Ålesund", hoved: "alesund", under: "enkeltflanerier",
+    manus: "elsparkesykkel-med-stiv-nakke.html", lesetid: "ca. 5 min",
+    omslagssitat: "En mann på sekstisju må av og til gjøre noe som ikke er for ham, ellers blir han et museum.",
+    teaser: `Den står lent mot en lyktestolpe i Kipervika med lavt batteri og høy selvtillit. I to år har han gått forbi dem og tenkt at det der ikke er for ham.
+
+Det var nettopp derfor han stoppet.` },
+  { kfarge: "#6d4c41", tittel: "Grovkake med utsikt", undertittel: "Et flaneri fra Ålesund", hoved: "alesund", under: "enkeltflanerier",
+    manus: "grovkake-med-utsikt.html", lesetid: "ca. 5 min",
+    omslagssitat: "Jeg skjønte at det ikke var en stilling, men et standpunkt.",
+    teaser: `Hun sitter ved vinduet hos Walderhaug med ei grovkake, en kopp kaffe og hodet på skakke, for derfra ser man Sukkertoppen hvis man lener seg litt fram.
+
+Han setter seg ved nabobordet med en skillpadde han ikke vet hvorfor han kjøpte.` },
+  { kfarge: "#d62839", tittel: "Jeg så en mann le i regnet", undertittel: "Et flaneri fra Ålesund", hoved: "alesund", under: "enkeltflanerier",
+    manus: "jeg-sa-en-mann-le-i-regnet.html", lesetid: "ca. 5 min",
+    omslagssitat: "Paraplyen er ikke laget for et land der regnet kommer horisontalt.",
+    teaser: `Regnet kommer vannrett fra sørvest, som alt i Ålesund som krever respekt. Han skal hente en pakke på Posten, en pakke han ikke har bestilt, og har gått i tre dager og gjettet hva det kan være.
+
+På veien ser han en mann som ler i regnet.` },
+  { kfarge: "#0077b6", tittel: "Fiskeren med bluetooth", undertittel: "Et flaneri fra Ålesund", hoved: "alesund", under: "enkeltflanerier",
+    manus: "fiskeren-med-bluetooth.html", lesetid: "ca. 5 min",
+    omslagssitat: "– Nei, det blir ikke noe av i dag heller, sa han.",
+    teaser: `Fiskere snakker høyt. Vind, maskin og sjø krever volum, og mange har aldri lært å skru seg ned igjen på land.
+
+Denne mannen står ytterst på kaia ved Skansen i gul regnbukse og ulltrøye med en flekk formet som Sunnmøre, og snakker rolig ut over fjorden. Nesten som en bønn.` },
   { kfarge: "#c2185b", tittel: "Ina Breivik", undertittel: "Margot har ordet", hoved: "alesund", under: "biografier",
     manus: "ina-breivik.html", fakta: "Et flaneriportrett · 23 kapitler", lesetid: "ca. 1 time",
     sitat: "«Det var som å være gift med en rebus», sier Margot.",
@@ -1766,7 +1920,7 @@ function openBook(i) {
       ${PROTOTYPE && !b.kjop ? checkoutHTML(b) : ""}
       ${VIS_MANUS && b.manus ? `<button class="btn ghost readbtn" type="button" id="readBtn">Les boka</button>` : ""}
       ${b.lang ? `<p class="langboks">Vil du ha hele boka? Den lange utgaven tar ${esc(b.langLesetid)} å lese. <a href="${esc(b.lang)}">Les hele boka →</a></p>` : ""}
-      ${PLATTFORM && !b.gratis && !kommer(b) && b.under !== "enkeltflanerier" && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">${b.under === "flanerier" ? "Les første flaneri gratis" : "Les gratis utdrag"}</a>` : ""}
+      ${PLATTFORM && !b.gratis && !kommer(b) && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">${b.under === "enkeltflanerier" ? "Les flaneriet (for abonnenter)" : b.under === "flanerier" ? "Les første flaneri gratis" : "Les gratis utdrag"}</a>` : ""}
     </div>
     ${VIS_MANUS && b.manus ? `<section class="reader" id="reader" hidden aria-label="Boka"></section>` : ""}`;
   $("#dlg").showModal();
