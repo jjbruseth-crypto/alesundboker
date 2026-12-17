@@ -265,7 +265,7 @@ dialog::backdrop { background: rgba(10, 25, 30, .6); }
       <div class="tilbud">
         <p class="tilbud-pris"><strong>Abonnement kr&nbsp;<span data-abopris>248</span></strong> for ett år</p>
         <p class="tilbud-tidlig" data-tidlig><strong>Lanseringspris:</strong> kr&nbsp;248 for et helt år hvis du abonnerer før 1. februar. Deretter kr&nbsp;399.</p>
-        <p>Du får tilgang til alle bøkene som ligger i biblioteket nå, og nye bøker som kommer ut i løpet av abonnementsåret. Året regnes fra dagen du betaler. Blant bøkene som kommer i 2027: Ålesunds nye historie bind 2 (1. februar) og bind 3 (15. juni), <em>Tangotrøyene</em> – historien om AaFK (1. mars), flanerisamlingen <em>68</em> (1. juni) og mange flere.</p>
+        <p>Du får tilgang til alle bøkene som ligger i biblioteket nå, og nye bøker som kommer ut i løpet av abonnementsåret. Året regnes fra dagen du betaler. Blant bøkene som kommer i 2027: <em>Fra stjernestøv til astronaut</em> bind 2 (26. februar) og bind 3 (24. april), og en ny del av <em>Ålesunds nye historie</em> omtrent hver måned gjennom hele året.</p>
         <p class="tilbud-garanti">Pengene tilbake innen 14 dager hvis du ikke er fornøyd.</p>
         <a class="btn tilbud-knapp" id="abonnerKnapp" href="/kjop?produkt=abonnement" hidden>Kjøp abonnement</a>
       </div>
@@ -369,33 +369,24 @@ const LANSERING = [
   ["kommune", "Ålesund kommune"],
   ["kommune", "Ordfører, jeg har et spørsmål"],
   ["kommune", "Rådhuset"],
-  ["aafk", "Vi skulle bare på kamp"],
-  ["aafk", "Vi skulle bare følge laget"],
-  ["aafk", "Supporterne del 1"],
-  ["aafk", "Supporterne del 2"],
-  ["aafk", "Supporterne del 3"],
-  ["flanerier", "67 del 1"],
-  ["flanerier", "67 del 2"],
   ["flanerier", "Åttitallet i Ålesund"],
-  ["flanerier", "Bypatrioten"],
-  ["biografier", "Harald Grytten"],
   ["biografier", "Astrid Overaa"],
-  ["biografier", "Kjersti Horn"],
   ["romaner", "Hviteskolen del 1"],
   ["romaner", "Hviteskolen del 2"],
-  ["romaner", "Gud vet hva"],
-  ["romaner", "Rakett"],
-  ["serier", "Ålesunds nye historie", "Bind 1"],
+  ["serier", "Ålesunds nye historie"],
   ["sunnmoringer", "Som pepper der du ber om salt del 1"],
   ["sunnmoringer", "Som pepper der du ber om salt del 2"],
   ["sunnmoringer", "Som pepper der du ber om salt del 3"],
-  ["sakprosa", "I et nøtteskall"],
   ["kvinner", "Fra stjernestøv til astronaut"],
 ];
 // Bøker som vises, men ikke er klare ennå
 const KOMMER = {};
+// utgis: "ÅÅÅÅ-MM-DD" = boka vises med omslag og baksidetekst, men kan ikke leses før den dagen
+const MND = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
+const ikkeUte = b => b.utgis && new Date() < new Date(b.utgis + "T00:00:00+01:00");
+const kommer = b => KOMMER[b.tittel] || (ikkeUte(b) ? (([y, m, d]) => `Kommer ${+d}. ${MND[m - 1]}${+y > 2027 ? " " + y : ""}`)(b.utgis.split("-")) : "");
 // Kort tekst over bøkene i en underfane
-const FANENOTAT = { serier: "Bind 2 kommer 1. februar og bind 3 15. juni. Bind 4 kommer senere i 2027." };
+const FANENOTAT = { serier: "Ti deler i fire bind. Del 1 er ute nå, og en ny del kommer omtrent hver måned. Den siste kommer 18. desember 2027.", kvinner: "Bind 2 kommer 26. februar og bind 3 24. april." };
 const UNDER = { kommune: "Ålesund kommune-trilogien", romaner: "Romaner", enkeltflanerier: "Enkeltstående flanerier", flanerier: "Flanerisamlinger", krim: "Ålesundkrim", sakprosa: "Sakprosa", biografier: "Biografier", serier: "Ålesunds nye historie", selvutvikling: "Selvutvikling", univers: "JJ's Univers", kin: "KIN Kvinner", aafk: "AaFK-bøker", sunnmoringer: "Sunnmøringer", kvinner: "Kvinnebøker" };
 // Navn som er annerledes under Andre bøker
 const UNDER_ANDRE = { krim: "Krim" };
@@ -972,7 +963,7 @@ Hjemme står to like kopper. Den ene har han satt bort. Og det er ikke bare plas
   { tittel: "Ålesunds nye historie", undertittel: "Bind 1 · Del 1 · Sundet 1026–1090", hoved: "alesund", under: "serier",
     kfarge: "#0077b6",
     manus: "alesunds-nye-historie-1-del-1.html",
-    utgave: "kort", lesetid: "ca. 50 min", ord: 9809, lang: "langversjoner.html#alesunds-nye-historie-1-del-1", langLesetid: "ca. 2 timer",
+    lesetid: "ca. 2 timer",
     serie: "Ålesunds nye historie, bind 1, del 1 av 3",
     omslag: "alesunds-nye-historie-1.webp", farge: "#f4f2ee", tekstfarge: "#7a5418",
     sitat: "Det første mennesket som slo seg ned i Ålesund, gjorde det etter all sannsynlighet fordi han ikke kunne fordra at en annen hadde fått større fisk.",
@@ -980,10 +971,10 @@ Hjemme står to like kopper. Den ene har han satt bort. Og det er ikke bare plas
     teaser: `I 1026 ror to menn inn i sundet med tre dager krangel bak seg og en torsk som er for stor. Den ene grunnlegger en by, og den andre blir sur. Sladderen kommer i samme båt. Et tak emigrerer, en far venter ni år på en sønn, og i 1066 går en mann baklengs ut av en krig.
 
 Første del av bind 1, Sundet, fra 1026 til 1090. ÅLESUNDS NYE HISTORIE er tusen år med misunnelse, storhet, sladder og andre sunnmørske naturressurser. Det meste er nesten sant. Resten er fra Ålesund.` },
-  { tittel: "Ålesunds nye historie", undertittel: "Bind 1 · Del 2 · Sundet 1093–1184", hoved: "alesund", under: "serier",
+  { utgis: "2027-03-20", tittel: "Ålesunds nye historie", undertittel: "Bind 1 · Del 2 · Sundet 1093–1184", hoved: "alesund", under: "serier",
     kfarge: "#00897b",
     manus: "alesunds-nye-historie-1-del-2.html",
-    utgave: "kort", lesetid: "ca. 50 min", ord: 9844, lang: "langversjoner.html#alesunds-nye-historie-1-del-2", langLesetid: "ca. 2 timer",
+    lesetid: "ca. 2 timer",
     serie: "Ålesunds nye historie, bind 1, del 2 av 3",
     omslag: "alesunds-nye-historie-1.webp", farge: "#f4f2ee", tekstfarge: "#7a5418",
     sitat: "Kongen var femten år. Det kom de stadig tilbake til.",
@@ -991,10 +982,10 @@ Første del av bind 1, Sundet, fra 1026 til 1090. ÅLESUNDS NYE HISTORIE er tuse
     teaser: `Runa er nitten og vil til Borgund. Hun forteller én løgn til feil mann, og snart har sundet diktet opp en rik brudgom med fire skip. Så dukker hans virkelige kone opp. Hundre år ved sundet følger: en runepinne på hylla, en treskje, en blå perle, en kappe med to sider og en fjøl med navn ingen kunne skrive.
 
 Andre del av bind 1, Sundet, fra 1093 til 1184. ÅLESUNDS NYE HISTORIE er tusen år med misunnelse, storhet, sladder og andre sunnmørske naturressurser. Det meste er nesten sant. Resten er fra Ålesund.` },
-  { tittel: "Ålesunds nye historie", undertittel: "Bind 1 · Del 3 · Sundet 1194–1226", hoved: "alesund", under: "serier",
+  { utgis: "2027-05-22", tittel: "Ålesunds nye historie", undertittel: "Bind 1 · Del 3 · Sundet 1194–1226", hoved: "alesund", under: "serier",
     kfarge: "#c2185b",
     manus: "alesunds-nye-historie-1-del-3.html",
-    utgave: "kort", lesetid: "ca. 50 min", ord: 9905, lang: "langversjoner.html#alesunds-nye-historie-1-del-3", langLesetid: "ca. 2 timer",
+    lesetid: "ca. 2 timer",
     serie: "Ålesunds nye historie, bind 1, del 3 av 3",
     omslag: "alesunds-nye-historie-1.webp", farge: "#f4f2ee", tekstfarge: "#7a5418",
     sitat: "Fiskehodet kom ikke gjennom døra. Det var der problemene begynte.",
@@ -1002,9 +993,9 @@ Andre del av bind 1, Sundet, fra 1093 til 1184. ÅLESUNDS NYE HISTORIE er tusen 
     teaser: `En torsk som skal til kongen, men ikke kommer gjennom døra. En prest som mister ordene ved en barneseng. En gutt på fire som krever skatt med en geit. Mellom 1194 og 1226 skifter Norge konger like ofte som Borgund skifter mening, mens Stuen holder åpent, skjærer hakk i gjeldsfjøla og lar ingen slippe unna regningen. Ikke engang døden.
 
 Tredje siste del av bind 1, Sundet, fra 1194 til 1226. ÅLESUNDS NYE HISTORIE er tusen år med misunnelse, storhet, sladder og andre sunnmørske naturressurser. Det meste er nesten sant. Resten er fra Ålesund.` },
-  { tittel: "Ålesunds nye historie", undertittel: "Bind 2 · Del 1 · Handelsstedet 1228–1274", hoved: "alesund", under: "serier",
+  { utgis: "2027-06-19", tittel: "Ålesunds nye historie", undertittel: "Bind 2 · Del 1 · Handelsstedet 1228–1274", hoved: "alesund", under: "serier",
     manus: "alesunds-nye-historie-2-del-1.html",
-    utgave: "kort", lesetid: "ca. 50 min", ord: 9728, lang: "langversjoner.html#alesunds-nye-historie-2-del-1", langLesetid: "ca. 2 timer",
+    lesetid: "ca. 2 timer",
     serie: "Ålesunds nye historie, bind 2, del 1 av 3",
     omslag: "alesunds-nye-historie-2.webp", farge: "#f4f2ee", tekstfarge: "#7a5418",
     sitat: "Det begynte med en fisk som ikke fantes.",
@@ -1012,9 +1003,9 @@ Tredje siste del av bind 1, Sundet, fra 1194 til 1226. ÅLESUNDS NYE HISTORIE er
     teaser: `Borgund i 1228: En sjøsyk handelsmann selger den samme fisken to ganger, og ingen av dem er fanget. Så kommer en tysker med en låst kiste, en kroning druknet i regn og en druknet mann som kommer gående inn midt i sin egen minnestund. På Stuen vokser Astrid opp med fem fedre og en mor som ikke sier navnet. Ennå.
 
 Første del av bind 2, Handelsstedet, fra 1228 til 1274. ÅLESUNDS NYE HISTORIE er tusen år med misunnelse, storhet, sladder og andre sunnmørske naturressurser. Det meste er nesten sant. Resten er fra Ålesund.` },
-  { tittel: "Ålesunds nye historie", undertittel: "Bind 2 · Del 2 · Handelsstedet 1276–1371", hoved: "alesund", under: "serier",
+  { utgis: "2027-07-17", tittel: "Ålesunds nye historie", undertittel: "Bind 2 · Del 2 · Handelsstedet 1276–1371", hoved: "alesund", under: "serier",
     manus: "alesunds-nye-historie-2-del-2.html",
-    utgave: "kort", lesetid: "ca. 50 min", ord: 9849, lang: "langversjoner.html#alesunds-nye-historie-2-del-2", langLesetid: "ca. 2 timer",
+    lesetid: "ca. 2 timer",
     serie: "Ålesunds nye historie, bind 2, del 2 av 3",
     omslag: "alesunds-nye-historie-2.webp", farge: "#f4f2ee", tekstfarge: "#7a5418",
     sitat: "Det manglet tre skåler. To var knust.",
@@ -1022,9 +1013,9 @@ Første del av bind 2, Handelsstedet, fra 1228 til 1274. ÅLESUNDS NYE HISTORIE 
     teaser: `En kvinne reiser til Bergen for å stille faren til ansvar og kommer med en torsk. Sju menn holder møte på en stein til floa tar vedtakene. En far bygger mur mot datteren, og vinden er uenig. Så kommer september 1349, og en tømrer trenger treverket i sin egen dør.
 
 Andre del av bind 2, Handelsstedet, fra 1276 til 1371. ÅLESUNDS NYE HISTORIE er tusen år med misunnelse, storhet, sladder og andre sunnmørske naturressurser. Det meste er nesten sant. Resten er fra Ålesund.` },
-  { tittel: "Ålesunds nye historie", undertittel: "Bind 2 · Del 3 · Handelsstedet 1387–1520", hoved: "alesund", under: "serier",
+  { utgis: "2027-08-21", tittel: "Ålesunds nye historie", undertittel: "Bind 2 · Del 3 · Handelsstedet 1387–1520", hoved: "alesund", under: "serier",
     manus: "alesunds-nye-historie-2-del-3.html",
-    utgave: "kort", lesetid: "ca. 50 min", ord: 9988, lang: "langversjoner.html#alesunds-nye-historie-2-del-3", langLesetid: "ca. 1,5 timer",
+    lesetid: "ca. 1,5 timer",
     serie: "Ålesunds nye historie, bind 2, del 3 av 3",
     omslag: "alesunds-nye-historie-2.webp", farge: "#f4f2ee", tekstfarge: "#7a5418",
     sitat: "Det første som ble solgt, var døra. Det andre var retten til å gå gjennom den.",
@@ -1032,9 +1023,9 @@ Andre del av bind 2, Handelsstedet, fra 1276 til 1371. ÅLESUNDS NYE HISTORIE er
     teaser: `Tre kongeriker blir ett, og på Borgund heter grisen Sverige. Når Bergen brenner, redder Eiliv feil dør. Sundet kjøper framtiden for en halv tønne sild og prøver å gjøre sjøen dypere med spader. Til slutt legges Borgund ned. Ingen møter opp.
 
 Tredje siste del av bind 2, Handelsstedet, fra 1387 til 1520. ÅLESUNDS NYE HISTORIE er tusen år med misunnelse, storhet, sladder og andre sunnmørske naturressurser. Det meste er nesten sant. Resten er fra Ålesund.` },
-  { tittel: "Ålesunds nye historie", undertittel: "Bind 3 · Del 1 · Sundet som ville bli by 1515–1673", hoved: "alesund", under: "serier",
+  { utgis: "2027-09-18", tittel: "Ålesunds nye historie", undertittel: "Bind 3 · Del 1 · Sundet som ville bli by 1515–1673", hoved: "alesund", under: "serier",
     manus: "alesunds-nye-historie-3-del-1.html",
-    utgave: "kort", lesetid: "ca. 50 min", ord: 9906, lang: "langversjoner.html#alesunds-nye-historie-3-del-1", langLesetid: "ca. 2 timer",
+    lesetid: "ca. 2 timer",
     serie: "Ålesunds nye historie, bind 3, del 1 av 2",
     omslag: "alesunds-nye-historie-3.webp", farge: "#f4f2ee", tekstfarge: "#7a5418",
     sitat: "Det som skulle selges, lå under vann.",
@@ -1042,9 +1033,9 @@ Tredje siste del av bind 2, Handelsstedet, fra 1387 til 1520. ÅLESUNDS NYE HIST
     teaser: `Våren 1515 prøver Knut Erlendsson å selge sundet. Det ligger under vann. Siden bor 147 mennesker i et hus med plass til seks, og når Oslo brenner, vil Tollef flytte Ålesund tre alen mot venstre. Krigen skal ha én soldat og får fire mødre. Eneveldet varer i elleve minutter.
 
 Første del av bind 3, Sundet som ville bli by, fra 1515 til 1673. ÅLESUNDS NYE HISTORIE er tusen år med misunnelse, storhet, sladder og andre sunnmørske naturressurser. Det meste er nesten sant. Resten er fra Ålesund.` },
-  { tittel: "Ålesunds nye historie", undertittel: "Bind 3 · Del 2 · Sundet som ville bli by 1678–1800", hoved: "alesund", under: "serier",
+  { utgis: "2027-10-16", tittel: "Ålesunds nye historie", undertittel: "Bind 3 · Del 2 · Sundet som ville bli by 1678–1800", hoved: "alesund", under: "serier",
     manus: "alesunds-nye-historie-3-del-2.html",
-    utgave: "kort", lesetid: "ca. 50 min", ord: 9921, lang: "langversjoner.html#alesunds-nye-historie-3-del-2", langLesetid: "ca. 2 timer",
+    lesetid: "ca. 2 timer",
     serie: "Ålesunds nye historie, bind 3, del 2 av 2",
     omslag: "alesunds-nye-historie-3.webp", farge: "#f4f2ee", tekstfarge: "#7a5418",
     sitat: "En mann kan marsjere i to venstrestøvler. Men han går rart.",
@@ -1052,9 +1043,9 @@ Første del av bind 3, Sundet som ville bli by, fra 1515 til 1673. ÅLESUNDS NYE
     teaser: `Ei geit spiser et forsikringsselskap, et brev bruker tjuetre år på å komme fram, og en krig stanses av tjuefire venstrestøvler. Ålesund lærer å lese og angrer på det. Tre tusen mann kommer til Borgundfjorden, og ingen har husket toalettene. Når Norge telles, mangler Ålesund én.
 
 Andre siste del av bind 3, Sundet som ville bli by, fra 1678 til 1800. ÅLESUNDS NYE HISTORIE er tusen år med misunnelse, storhet, sladder og andre sunnmørske naturressurser. Det meste er nesten sant. Resten er fra Ålesund.` },
-  { tittel: "Ålesunds nye historie", undertittel: "Bind 4 · Del 1 · Byen som skulle bli noe 1801–1871", hoved: "alesund", under: "serier",
+  { utgis: "2027-11-20", tittel: "Ålesunds nye historie", undertittel: "Bind 4 · Del 1 · Byen som skulle bli noe 1801–1871", hoved: "alesund", under: "serier",
     manus: "alesunds-nye-historie-4-del-1.html",
-    utgave: "kort", lesetid: "ca. 50 min", ord: 9812, lang: "langversjoner.html#alesunds-nye-historie-4-del-1", langLesetid: "ca. 2 timer",
+    lesetid: "ca. 2 timer",
     serie: "Ålesunds nye historie, bind 4, del 1 av 2",
     omslag: "alesunds-nye-historie-4.webp", farge: "#f4f2ee", tekstfarge: "#7a5418",
     sitat: "Den som eier midten av ei bru, eier ingenting.",
@@ -1062,9 +1053,9 @@ Andre siste del av bind 3, Sundet som ville bli by, fra 1678 til 1800. ÅLESUNDS
     teaser: `I 1801 telles hvert menneske ved sundet, og hver får én linje. Sytti år senere har Ålesund ei bru, en kirke og en brannvakt som ser alt. Imellom spiser ei geit fredstraktaten, en kongekrone blir nesten brønntak, ei sølvskje går til Norges Bank med hull i, og en gammel mann mener det bør stå en benk midt på brua.
 
 Første del av bind 4, Byen som skulle bli noe, fra 1801 til 1871. ÅLESUNDS NYE HISTORIE er tusen år med misunnelse, storhet, sladder og andre sunnmørske naturressurser. Det meste er nesten sant. Resten er fra Ålesund.` },
-  { tittel: "Ålesunds nye historie", undertittel: "Bind 4 · Del 2 · Byen som skulle bli noe 1875–2026", hoved: "alesund", under: "serier",
+  { utgis: "2027-12-18", tittel: "Ålesunds nye historie", undertittel: "Bind 4 · Del 2 · Byen som skulle bli noe 1875–2026", hoved: "alesund", under: "serier",
     manus: "alesunds-nye-historie-4-del-2.html",
-    utgave: "kort", lesetid: "ca. 50 min", ord: 9781, lang: "langversjoner.html#alesunds-nye-historie-4-del-2", langLesetid: "ca. 2,5 timer",
+    lesetid: "ca. 2,5 timer",
     serie: "Ålesunds nye historie, bind 4, del 2 av 2",
     omslag: "alesunds-nye-historie-4.webp", farge: "#f4f2ee", tekstfarge: "#7a5418",
     sitat: "Det begynte med at Klara ikke fant den andre støvelen.",
@@ -1516,7 +1507,7 @@ I ET NØTTESKALL er historien om hvordan vi startet som stjernestøv og endte op
 Denne boka forteller sivilisasjonens historie gjennom tingene menneskene bygde den av, og hendene som holdt dem i gang. Kongene og generalene får være i fred. Første bind går fra grunnstoffene som ble smidd inne i stjerner, til ilden noen måtte våkne og mate, hjemmet, redskapet, krukken, kurven, ugresset og melken. Det har ingen liste over de femti viktigste kvinnene. Det har gjenstander, og bak hver av dem sto noen.
 
 FRA STJERNESTØV TIL ASTRONAUT er kvinnenes historie fra Big Bang til verdensrommet, i tre bind.` },
-  { tittel: "Fra stjernestøv til astronaut", undertittel: "Bind 2 · Fra landsbyen til tempelet", hoved: "alesund", under: "kvinner",
+  { utgis: "2027-02-26", tittel: "Fra stjernestøv til astronaut", undertittel: "Bind 2 · Fra landsbyen til tempelet", hoved: "alesund", under: "kvinner",
     manus: "fra-stjernestov-til-astronaut-2.html",
     serie: "Fra stjernestøv til astronaut, bind 2 av 3",
     fakta: "Kvinnenes historie · Kapittel 10–18",
@@ -1527,7 +1518,7 @@ FRA STJERNESTØV TIL ASTRONAUT er kvinnenes historie fra Big Bang til verdensrom
 Andre bind går gjennom landsbyen, lageret, markedet, byen, skriften, loven og tempelet, der kunnskapen for første gang fikk en dør og en dørvakt.
 
 FRA STJERNESTØV TIL ASTRONAUT er kvinnenes historie fra Big Bang til verdensrommet, i tre bind.` },
-  { tittel: "Fra stjernestøv til astronaut", undertittel: "Bind 3 · Fra heksen til astronauten", hoved: "alesund", under: "kvinner",
+  { utgis: "2027-04-24", tittel: "Fra stjernestøv til astronaut", undertittel: "Bind 3 · Fra heksen til astronauten", hoved: "alesund", under: "kvinner",
     manus: "fra-stjernestov-til-astronaut-3.html",
     serie: "Fra stjernestøv til astronaut, bind 3 av 3",
     fakta: "Kvinnenes historie · Kapittel 19–27 og epilog",
@@ -1641,9 +1632,9 @@ function renderGrid() {
       <span class="meta">
         <span class="callno">${b.nr}</span>
         <strong>${esc(b.tittel)}${b.undertittel ? `<span style="font-weight:400;color:var(--ink-soft)"> · ${esc(b.undertittel)}</span>` : ""}${b.eksempel ? '<span class="tag">Eksempel</span>' : ""}</strong>
-        <span class="row"><span>${esc(navn(b.hoved, b.under))}</span><span class="price">${KOMMER[b.tittel] ? esc(KOMMER[b.tittel]) : b.gratis ? "Gratis" : ENKELTSALG ? `kr ${PRIS}` : "I abonnementet"}</span></span>
+        <span class="row"><span>${esc(navn(b.hoved, b.under))}</span><span class="price">${kommer(b) ? esc(kommer(b)) : b.gratis ? "Gratis" : ENKELTSALG ? `kr ${PRIS}` : "I abonnementet"}</span></span>
         ${agn(b) ? `<span class="hook">«${esc(agn(b))}»</span>` : ""}
-        ${b.lesetid ? `<span class="lesetid">Kort utgave · ${esc(b.lesetid)}</span>` : ""}
+        ${b.lesetid ? `<span class="lesetid">${b.utgave === "kort" ? "Kort utgave · " : "Lesetid "}${esc(b.lesetid)}</span>` : ""}
         <span class="more">Les mer om boka →</span>
       </span>
     </button>${b.lang ? `<a class="langlenke" href="${esc(b.lang)}">Les hele boka (${esc(b.langLesetid)}) →</a>` : ""}
@@ -1684,14 +1675,14 @@ function openBook(i) {
       <p class="teaser">${esc(b.teaser)}</p>
       <dl class="facts">
         ${b.aar ? `<dt>Utgitt</dt><dd>${esc(b.aar)}</dd>` : ""}
-        ${b.lesetid ? `<dt>Lesetid</dt><dd>${esc(b.lesetid)} (kort utgave)</dd>` : ""}
+        ${b.lesetid ? `<dt>Lesetid</dt><dd>${esc(b.lesetid)}${b.utgave === "kort" ? " (kort utgave)" : ""}</dd>` : ""}
         ${b.sider ? `<dt>Sider</dt><dd>${esc(b.sider)}</dd>` : ""}
         ${b.isbn ? `<dt>ISBN</dt><dd>${esc(b.isbn)}</dd>` : ""}
         ${b.serie ? `<dt>Serie</dt><dd>${esc(b.serie)}</dd>` : ""}
         ${b.fakta ? `<dt>Om</dt><dd>${esc(b.fakta)}</dd>` : ""}
       </dl>
       <div class="buy">
-        ${KOMMER[b.tittel] ? `<span class="big">${esc(KOMMER[b.tittel])}</span>`
+        ${kommer(b) ? `<span class="big">${esc(kommer(b))}</span>`
         : b.gratis ? `<span class="big">Gratis</span>${PLATTFORM ? `<a class="btn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">Les hele boka gratis</a>` : `<span class="callno">Åpnes 21. desember</span>`}`
         : !ENKELTSALG ? `<span class="big">I abonnementet</span>${PLATTFORM ? `<a class="btn" href="/kjop?produkt=abonnement">Abonner for kr ${ABO_PRIS}</a>` : ""}`
         : `<span class="big">kr ${PRIS}</span>
@@ -1703,7 +1694,7 @@ function openBook(i) {
       ${PROTOTYPE && !b.kjop ? checkoutHTML(b) : ""}
       ${VIS_MANUS && b.manus ? `<button class="btn ghost readbtn" type="button" id="readBtn">Les boka</button>` : ""}
       ${b.lang ? `<p class="langboks">Vil du ha hele boka? Den lange utgaven tar ${esc(b.langLesetid)} å lese. <a href="${esc(b.lang)}">Les hele boka →</a></p>` : ""}
-      ${PLATTFORM && !b.gratis && b.under !== "enkeltflanerier" && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">${b.under === "flanerier" ? "Les første flaneri gratis" : "Les gratis utdrag"}</a>` : ""}
+      ${PLATTFORM && !b.gratis && !kommer(b) && b.under !== "enkeltflanerier" && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">${b.under === "flanerier" ? "Les første flaneri gratis" : "Les gratis utdrag"}</a>` : ""}
     </div>
     ${VIS_MANUS && b.manus ? `<section class="reader" id="reader" hidden aria-label="Boka"></section>` : ""}`;
   $("#dlg").showModal();
