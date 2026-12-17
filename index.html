@@ -391,7 +391,10 @@ const LANSERING = [
   ["enkeltflanerier", "Grovkake med utsikt"],
   ["enkeltflanerier", "Jeg så en mann le i regnet"],
   ["enkeltflanerier", "Fiskeren med bluetooth"],
+  ["flanerier", "Fiskekakene som hadde ben å gå på"],
+  ["flanerier", "Jentene i fra Ålesund"],
   ["flanerier", "Åttitallet i Ålesund"],
+  ["enkeltflanerier", "Sunn Møring"],
   ["biografier", "Astrid Overaa"],
   ["biografier", "Ina Breivik"],
   ["krim", "Proveniens"],
@@ -412,7 +415,7 @@ const ikkeUte = b => b.utgis && new Date() < new Date(b.utgis + "T00:00:00+01:00
 const kommer = b => KOMMER[b.tittel] || (ikkeUte(b) ? (([y, m, d]) => `Kommer ${+d}. ${MND[m - 1]}${+y > 2027 ? " " + y : ""}`)(b.utgis.split("-")) : "");
 // Kort tekst over bøkene i en underfane
 const FANENOTAT = { serier: "Ti deler i fire bind. Del 1 er ute nå, og en ny del kommer annenhver måned. Den siste kommer 22. juli 2028.", kvinner: "Bind 2 kommer 26. februar og bind 3 24. april.", krim: "Del 2 kommer 16. januar og del 3 13. februar.", zanzibar: "Del 2 kommer 30. januar, del 3 27. februar og del 4 27. mars." };
-const UNDER = { kommune: "Ålesund kommune-trilogien", romaner: "Romaner", enkeltflanerier: "Flanerier til kaffen", flanerier: "Flanerisamlinger", krim: "Ålesundkrim", sakprosa: "Sakprosa", biografier: "Flaneriportretter", serier: "Ålesunds nye historie", selvutvikling: "Selvutvikling", univers: "JJ's Univers", kin: "KIN Kvinner", aafk: "AaFK-bøker", sunnmoringer: "Sunnmøringer", kvinner: "Kvinnebøker", zanzibar: "Zanzibarbøker" };
+const UNDER = { kommune: "Ålesund kommune-trilogien", romaner: "Ålesundromaner", enkeltflanerier: "Flanerier til kaffen", flanerier: "Flanerisamlinger", krim: "Ålesundkrim", sakprosa: "Sakprosa", biografier: "Flaneriportretter", serier: "Ålesunds nye historie", selvutvikling: "Selvutvikling", univers: "JJ's Univers", kin: "KIN Kvinner", aafk: "AaFK-bøker", sunnmoringer: "Bøker for sunnmøringer", kvinner: "Kvinnebøker", zanzibar: "Zanzibarbøker" };
 // Navn som er annerledes under Andre bøker
 const UNDER_ANDRE = { krim: "Krim" };
 // Underfaner som bare finnes under én hovedfane
@@ -434,6 +437,21 @@ const KODE = { zanzibar: "ZAN", kommune: "KOM", enkeltflanerier: "ENK", alesund:
    eksempel: true = plassholder, fjernes når ekte bøker legges inn
    ============================================================ */
 let BOKER = [
+  { kfarge: "#c2185b", tittel: "Jentene i fra Ålesund", undertittel: "Dem flotteste i verden", hoved: "alesund", under: "flanerier",
+    manus: "jentene-i-fra-alesund.html", fakta: "Flanerisamling · 30 flanerier med prolog og epilog", lesetid: "ca. 2 timer",
+    sitat: "Jeg har en mistanke om at Ålesund ble vakker av rent trass.",
+    omslagssitat: "Jeg har ikke sjekket. Jeg har bare gått her.",
+    teaser: `En gang skrev han en sang som sa at jentene i fra Ålesund er dem flotteste i verden. I dag blir den sunget på konfirmasjoner, julebord og førtiårsdager av folk som ikke aner hvem som skrev den. Og en sang som har levd så lenge, begynner til slutt å stille spørsmål tilbake. Hvorfor de flotteste? Hvorfor i verden, og ikke bare i fylket? Har du sjekket?
+
+Han har ikke sjekket. Han har bare gått her. Havlufta, vestavinden, brosteinen, venninnegjengene, kaffen, kaka og krem, og en teori om marsipan han ikke blir kvitt.
+
+«Jentene i fra Ålesund» er tretti lune flanerier om jentene, byen og trasset de har felles. Jaja.` },
+  { kfarge: "#1d3a8a", tittel: "Sunn Møring", undertittel: "Tomme flakser, og null respekt", hoved: "alesund", under: "enkeltflanerier",
+    manus: "sunn-moring.html", lesetid: "ca. 45 min",
+    omslagssitat: "Rekkverket på Hellebroa kjenner jeg bedre enn de fleste.",
+    teaser: `På Hellebroa har han fremdeles tenkt å gå hjem, med gitaren på ryggen etter en kveld der folk har sunget med på «Sunn Møring». Ved Dirty Nelly begynner noen å synge den igjen. Han kunne gått inn. Han går videre.
+
+Historien bak sangen, i tjue korte flanerier: om å være full som en alke ute på fjorden, om hvor du er fra, om pepper, femten tusen, nasjonalsangen og spørsmålet alle låtskrivere får til slutt: Har du skrevet noe annet?` },
   { kfarge: "#d62839", tittel: "Brillene som så alt", undertittel: "Et lite flaneri om briller, jenter og Skøyer’n", hoved: "alesund", under: "enkeltflanerier",
     manus: "brillene-som-sa-alt.html", lesetid: "ca. 9 min",
     omslagssitat: "Guri ventet seksti år, sendte én melding og kledde av meg hele alderdommen.",
@@ -734,7 +752,7 @@ NI ÅR FOR SENT er en varm og vill roman om ett løfte, én dag og nittini år.`
 Så begynner han å gå. Gjennom Ålesund og gjennom historien. Fra den første graven til den første romstasjonen, fra Paulus på soverommet til Freud på badet, og fra en oppvaskmaskin som viser E15 til en kunstig intelligens som svarer på alt unntatt det viktigste. På veien møter han en fastlege som har sett noe gå ut av rommet, en gammel fisker som vet at djevelen ikke har horn, og en mann som kjøper roser hver torsdag til en kone som ikke lenger vet hvem han er.
 
 GUD VET HVA er en morsom, sår og uhøytidelig bok om de største spørsmålene vi har, stilt av en mann med altfor store fortenner som ikke engang klarer å velge tanntråd.` },
-  { tittel: "Hviteskolen del 1", undertittel: "Trommene i Fagerlia", hoved: "alesund", under: "romaner",
+  { kfarge: "#d62839", tittel: "Hviteskolen del 1", undertittel: "Trommene i Fagerlia", hoved: "alesund", under: "romaner",
     manus: "hviteskolen-del-1.html",
     fakta: "Roman · Del 1 av 2 · Kapittel 1–20",
     omslagssitat: "En boligblokk har satt seg på barndommen min.",
@@ -743,7 +761,7 @@ GUD VET HVA er en morsom, sår og uhøytidelig bok om de største spørsmålene 
 Så går de tilbake sammen. Til fru Korsnes og krittstøvet, Knoffen og maskinen på veggen, gipsen med sitt eget evangelium, minneboken til Guri, Nørvebana, tauet i gymsalen og Fagerlibakken når den er blank.
 
 Første del av HVITESKOLEN – en rampete og sår roman om barndommen i Ålesund, og om gutten som ikke passet i kroppen.` },
-  { tittel: "Hviteskolen del 2", undertittel: "Trommene i Fagerlia", hoved: "alesund", under: "romaner",
+  { utgis: "2027-02-01", kfarge: "#0077b6", tittel: "Hviteskolen del 2", undertittel: "Trommene i Fagerlia", hoved: "alesund", under: "romaner",
     manus: "hviteskolen-del-2.html",
     fakta: "Roman · Del 2 av 2 · Kapittel 21–45",
     omslagssitat: "Krittstøvet var skolens pollen.",
@@ -763,7 +781,7 @@ Andre del av HVITESKOLEN – en roman om barndommen i Ålesund, og om mannen som
 En kveld banker han på med en flaske han ikke vet hva han skal gjøre med, og ber om én ting: å få en stoppet veggklokke til å gå igjen, så moren kan høre at tiden går.
 
 RAKETT er en stille og sår roman om den som dro og den som ble, og om at ingen kommer helt fri.` },
-  { tittel: "Som pepper der du ber om salt del 1", undertittel: "Flanerier fra et lite land mellom Norge og Nordsjøen", hoved: "alesund", under: "sunnmoringer",
+  { kfarge: "#2a9d8f", tittel: "Som pepper der du ber om salt del 1", undertittel: "Flanerier fra et lite land mellom Norge og Nordsjøen", hoved: "alesund", under: "sunnmoringer",
     manus: "som-pepper-del-1.html",
     fakta: "Flanerisamling · Del 1 av 3 · Forord og flaneri I–X",
     omslagssitat: "For omtrent 13,8 milliarder år siden ble den første sunnmøringen født. Dette er selvsagt ikke sant.",
@@ -772,14 +790,14 @@ RAKETT er en stille og sår roman om den som dro og den som ble, og om at ingen 
 Derfra går flaneriet tilbake til Big Bang og ut over Sunnmøre: pingpongspråket og festen, sparsommeligheten, Ålesund, Alnes fyr, fuglefjellet på Runde, Hjørundfjorden, ferja han ikke rakk og veien mot Trollstigen.
 
 SOM PEPPER DER DU BER OM SALT er en morsom og varm bok om et folk som kan bruke tre minutter på å betale for parkering og tre ord på å uttrykke kjærlighet.` },
-  { tittel: "Som pepper der du ber om salt del 2", undertittel: "Flanerier fra et lite land mellom Norge og Nordsjøen", hoved: "alesund", under: "sunnmoringer",
+  { utgis: "2027-02-19", kfarge: "#e06f00", tittel: "Som pepper der du ber om salt del 2", undertittel: "Flanerier fra et lite land mellom Norge og Nordsjøen", hoved: "alesund", under: "sunnmoringer",
     manus: "som-pepper-del-2.html",
     fakta: "Flanerisamling · Del 2 av 3 · Flaneri XI–XIX",
     omslagssitat: "Fjorden har reist mer enn de fleste som bor rundt den.",
     teaser: `Andre del begynner i Geirangerfjorden, som verden har bestemt seg for å være imponert over. Så går den videre til bedehuset, der for Gud og sunnmøringer alle ting går an, til sunnmøringen i Oslo og sunnmøringen i utlandet, tomflaskene, været og dialekten, AaFK i sidevind og dugnaden.
 
 SOM PEPPER DER DU BER OM SALT er en morsom og varm bok om et folk som kan bruke tre minutter på å betale for parkering og tre ord på å uttrykke kjærlighet.` },
-  { tittel: "Som pepper der du ber om salt del 3", undertittel: "Flanerier fra et lite land mellom Norge og Nordsjøen", hoved: "alesund", under: "sunnmoringer",
+  { utgis: "2027-03-26", kfarge: "#8338ec", tittel: "Som pepper der du ber om salt del 3", undertittel: "Flanerier fra et lite land mellom Norge og Nordsjøen", hoved: "alesund", under: "sunnmoringer",
     manus: "som-pepper-del-3.html",
     fakta: "Flanerisamling · Del 3 av 3 · Flaneri XX–XXVII og etterord",
     omslagssitat: "Noen har vokst opp med sjøen som utsikt. Andre har vokst opp med sjøen som vilkår.",
@@ -1121,8 +1139,8 @@ En bok om vennskap, kjærlighet, musikk, misforståelser og den overraskende van
 For man blir kanskje eldre.
 
 Men det betyr ikke at man må bli ferdig.` },
-  { tittel: "Fiskekakene som hadde ben å gå på", undertittel: "Ålesundsflanerier 1965–1975", hoved: "alesund", under: "flanerier",
-    manus: "fiskekakene.html",
+  { kfarge: "#b8860b", tittel: "Fiskekakene som hadde ben å gå på", undertittel: "Ålesundsflanerier 1965–1975", hoved: "alesund", under: "flanerier",
+    manus: "fiskekakene.html", fakta: "Flanerisamling · 16 flanerier", lesetid: "ca. 2 timer",
     omslag: "fiskekakene.webp", farge: "#f4f2ee", tekstfarge: "#b8860b",
     sitat: "På Hellebroa kunne man avtale å møte et menneske og likevel ende med å treffe hele Ålesund før vedkommende dukket opp.",
     omslagssitat: "Jeg ble en gang sendt til Søstrene Anda for å kjøpe åtte fiskekaker og kom hjem med fire.",
