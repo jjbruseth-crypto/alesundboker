@@ -256,7 +256,7 @@ dialog::backdrop { background: rgba(10, 25, 30, .6); }
     <div>
       <span class="coords mono">62°28′N 6°09′Ø · Ålesund</span>
       <h1>Korte bøker fra <em>Ålesund</em> og Sunnmøre</h1>
-      <p>Flanerier, humor, krim, sakprosa og biografier. Med et abonnement får du alle bøkene, og nye bøker hver 14. dag.</p>
+      <p>Flanerier, humor, krim, sakprosa og biografier. Med et abonnement får du alle bøkene, og nye bøker hele året, blant annet en ny fortelling hver uke.</p>
       <div class="tilbud gratisboks">
         <p class="tilbud-pris"><strong>Gratis: Ålesund kommune-trilogien</strong></p>
         <p><em>En svært omstendelig kjærlighetserklæring</em> – tre bøker om menneskene som holder byen i gang, om bystyret og om rådhuset. Les alle tre gratis. Du trenger bare å legge igjen e-postadressen din.</p>
@@ -288,7 +288,7 @@ dialog::backdrop { background: rgba(10, 25, 30, .6); }
     <h2>Om bøkene</h2>
     <div>
       <p>Alle bøkene her er skrevet av John John Bruseth, og alle handler om Ålesund og Sunnmøre: byen, folket, havet og historien.</p>
-      <p>Det kommer en ny Ålesundbok hver 14. dag gjennom hele 2027. Meld deg på nyhetsbrevet, så får du beskjed hver gang en ny bok kommer ut.</p>
+      <p>Det kommer nye Ålesundbøker gjennom hele året, og en ny fortelling i Kvinnene som bygde Sunnmøre hver uke. Meld deg på nyhetsbrevet, så får du beskjed hver gang en ny bok kommer ut.</p>
       <p>Et abonnement koster kr&nbsp;399 for ett år, regnet fra dagen du betaler. Abonnerer du før 1. februar 2027, betaler du bare kr&nbsp;248 for det første året. Du får alle bøkene i biblioteket og nye bøker som kommer ut i løpet av abonnementsåret. Er du ikke fornøyd, får du pengene tilbake innen 14 dager.</p>
     </div>
   </section>
@@ -369,6 +369,83 @@ const LANSERING = [
   ["kommune", "Ålesund kommune"],
   ["kommune", "Ordfører, jeg har et spørsmål"],
   ["kommune", "Rådhuset"],
+  ["kvinnesunnmore", "Gullringen i Ulstein", "Prolog"],
+  ["kvinnesunnmore", "Gørvels regnskap", "Kapittel 1 · Én linje å følge"],
+  ["kvinnesunnmore", "Skrinet på Sandbakken", "Kapittel 2 · Én linje å følge"],
+  ["kvinnesunnmore", "Protokollen som brant", "Kapittel 3 · Én linje å følge"],
+  ["kvinnesunnmore", "Resepsjonen på Grand", "Kapittel 4 · Én linje å følge"],
+  ["kvinnesunnmore", "Rannveig, med liten skrift", "Kapittel 5 · Én linje å følge"],
+  ["kvinnesunnmore", "Det første svaret", "Kapittel 6 · Én linje å følge"],
+  ["kvinnesunnmore", "En søster i Brødrene", "Kapittel 7 · Én linje å følge"],
+  ["kvinnesunnmore", "Mellom to mannsnavn", "Kapittel 8 · Én linje å følge"],
+  ["kvinnesunnmore", "Det andre testamentet", "Kapittel 9 · Én linje å følge"],
+  ["kvinnesunnmore", "Trettifem år før fabrikken", "Kapittel 10 · Én linje å følge"],
+  ["kvinnesunnmore", "Det het Mokken", "Kapittel 11 · Én linje å følge"],
+  ["kvinnesunnmore", "Kake og regnskap", "Kapittel 12 · Én linje å følge"],
+  ["kvinnesunnmore", "Fra skolen til formannskapet", "Kapittel 13 · Én linje å følge"],
+  ["kvinnesunnmore", "Etter møtet", "Kapittel 14 · Én linje å følge"],
+  ["kvinnesunnmore", "Adressen i Kårstavegen", "Kapittel 15 · Én linje å følge"],
+  ["kvinnesunnmore", "Da mor brente erter", "Kapittel 16 · Én linje å følge"],
+  ["kvinnesunnmore", "Det som får plass på ei lenke", "Kapittel 17 · Én linje å følge"],
+  ["kvinnesunnmore", "Samme sted, to ganger", "Kapittel 18 · Fra samme ståsted"],
+  ["kvinnesunnmore", "Før det ble stille", "Kapittel 19 · Fra samme ståsted"],
+  ["kvinnesunnmore", "En avis trenger en onkel", "Kapittel 20 · Fra samme ståsted"],
+  ["kvinnesunnmore", "Reiseklar i Seljebakken", "Kapittel 21 · Fra samme ståsted"],
+  ["kvinnesunnmore", "Marie i radioen", "Kapittel 22 · Fra samme ståsted"],
+  ["kvinnesunnmore", "Når Aco er på plass", "Kapittel 23 · Fra samme ståsted"],
+  ["kvinnesunnmore", "Hvem får plass i rommet", "Kapittel 24 · Fra samme ståsted"],
+  ["kvinnesunnmore", "Seks tiår før første bok", "Kapittel 25 · Fra samme ståsted"],
+  ["kvinnesunnmore", "Framme i Paris med ei løe", "Kapittel 26 · Fra samme ståsted"],
+  ["kvinnesunnmore", "Portrettet som gikk hjem", "Kapittel 27 · Fra samme ståsted"],
+  ["kvinnesunnmore", "Plassen øverst på sida", "Kapittel 28 · Fra samme ståsted"],
+  ["kvinnesunnmore", "Ei scene i tranfabrikken", "Kapittel 29 · Fra samme ståsted"],
+  ["kvinnesunnmore", "Et vindu mot sjøen", "Kapittel 30 · Fra samme ståsted"],
+  ["kvinnesunnmore", "Hvem skal preke?", "Kapittel 31 · Fra samme ståsted"],
+  ["kvinnesunnmore", "Se til kyrne", "Kapittel 32 · Fra samme ståsted"],
+  ["kvinnesunnmore", "En stemme på den andre sida", "Kapittel 33 · Fra samme ståsted"],
+  ["kvinnesunnmore", "Regn under glasstaket", "Kapittel 34 · Fra samme ståsted"],
+  ["kvinnesunnmore", "Seks minutter på Ullevaal", "Kapittel 35 · Fra samme ståsted"],
+  ["kvinnesunnmore", "Et annet navn på lagoppstillingen", "Kapittel 36 · Fra samme ståsted"],
+  ["kvinnesunnmore", "Den syttende stemmen", "Kapittel 37 · Fra samme ståsted"],
+  ["kvinnesunnmore", "Det været kostet", "Kapittel 38 · Når været skifter"],
+  ["kvinnesunnmore", "Hvor mange torsk?", "Kapittel 39 · Når været skifter"],
+  ["kvinnesunnmore", "Frivakt", "Kapittel 40 · Når været skifter"],
+  ["kvinnesunnmore", "Båten som lå utenfor Giske", "Kapittel 41 · Når været skifter"],
+  ["kvinnesunnmore", "Den elektriske kokeboka", "Kapittel 42 · Når været skifter"],
+  ["kvinnesunnmore", "En baug å venne seg til", "Kapittel 43 · Når været skifter"],
+  ["kvinnesunnmore", "En øy vest for Vestlandet", "Kapittel 44 · Når været skifter"],
+  ["kvinnesunnmore", "Skiltet i salongen", "Kapittel 45 · Når været skifter"],
+  ["kvinnesunnmore", "En knapp mil", "Kapittel 46 · Når været skifter"],
+  ["kvinnesunnmore", "Fjøset ved lyset", "Kapittel 47 · Når været skifter"],
+  ["kvinnesunnmore", "Litt gult ved nakken", "Kapittel 48 · Når været skifter"],
+  ["kvinnesunnmore", "To barn ble igjen", "Kapittel 49 · Når været skifter"],
+  ["kvinnesunnmore", "Et navn under brevet", "Kapittel 50 · Når været skifter"],
+  ["kvinnesunnmore", "Den siste rutetabellen", "Kapittel 51 · Når været skifter"],
+  ["kvinnesunnmore", "Funnsted og dato", "Kapittel 52 · Når været skifter"],
+  ["kvinnesunnmore", "Nøkkelen på Knivsflå", "Kapittel 53 · Når været skifter"],
+  ["kvinnesunnmore", "Skjørtekanten", "Kapittel 54 · Når været skifter"],
+  ["kvinnesunnmore", "Den østlige grava", "Kapittel 55 · Plass til ei hånd"],
+  ["kvinnesunnmore", "Ti centimeter om gangen", "Kapittel 56 · Plass til ei hånd"],
+  ["kvinnesunnmore", "Til rutebåten på sykkel", "Kapittel 57 · Plass til ei hånd"],
+  ["kvinnesunnmore", "Året som står på forkledet", "Kapittel 58 · Plass til ei hånd"],
+  ["kvinnesunnmore", "Kjoler i den gamle skolen", "Kapittel 59 · Plass til ei hånd"],
+  ["kvinnesunnmore", "Da sentralen gikk hjem", "Kapittel 60 · Plass til ei hånd"],
+  ["kvinnesunnmore", "Opp på loftet", "Kapittel 61 · Plass til ei hånd"],
+  ["kvinnesunnmore", "En plass der en kan se", "Kapittel 62 · Plass til ei hånd"],
+  ["kvinnesunnmore", "Ei seng ferdig til bruk", "Kapittel 63 · Plass til ei hånd"],
+  ["kvinnesunnmore", "Det begynte med et forkle", "Kapittel 64 · Plass til ei hånd"],
+  ["kvinnesunnmore", "Fra maskinen til panna", "Kapittel 65 · Plass til ei hånd"],
+  ["kvinnesunnmore", "Den gamle skolen på Voksa", "Kapittel 66 · Plass til ei hånd"],
+  ["kvinnesunnmore", "Et år etter norskkurset", "Kapittel 67 · Plass til ei hånd"],
+  ["kvinnesunnmore", "Hvem tok telefonen?", "Kapittel 68 · Plass til ei hånd"],
+  ["kvinnesunnmore", "Snu stolen", "Kapittel 69 · Plass til ei hånd"],
+  ["kvinnesunnmore", "Nitten uker", "Kapittel 70 · Plass til ei hånd"],
+  ["kvinnesunnmore", "Første sommer på kjøkkenet", "Kapittel 71 · Plass til ei hånd"],
+  ["kvinnesunnmore", "Før gitteret går opp", "Kapittel 72 · Plass til ei hånd"],
+  ["kvinnesunnmore", "Hele døgnet", "Kapittel 73 · Plass til ei hånd"],
+  ["kvinnesunnmore", "Plass til ei hånd", "Kapittel 74 · Plass til ei hånd"],
+  ["kvinnesunnmore", "Fra Ringgata og ned mot sjøen", "Kapittel 75 · Plass til ei hånd"],
+  ["kvinnesunnmore", "Ringen i Ulstein", "Kapittel 76 · Plass til ei hånd"],
   ["enkeltflanerier", "Brillene som så alt"],
   ["enkeltflanerier", "Historien bak På tur i Apeland"],
   ["enkeltflanerier", "Skoletannlegen"],
@@ -414,14 +491,14 @@ const MND = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "augus
 const ikkeUte = b => b.utgis && new Date() < new Date(b.utgis + "T00:00:00+01:00");
 const kommer = b => KOMMER[b.tittel] || (ikkeUte(b) ? (([y, m, d]) => `Kommer ${+d}. ${MND[m - 1]}${+y > 2027 ? " " + y : ""}`)(b.utgis.split("-")) : "");
 // Kort tekst over bøkene i en underfane
-const FANENOTAT = { serier: "Ti deler i fire bind. Del 1 er ute nå, og en ny del kommer annenhver måned. Den siste kommer 22. juli 2028.", kvinner: "Bind 2 kommer 26. februar og bind 3 24. april.", krim: "Del 2 kommer 16. januar og del 3 13. februar.", zanzibar: "Del 2 kommer 30. januar, del 3 27. februar og del 4 27. mars." };
-const UNDER = { kommune: "Ålesund kommune-trilogien", romaner: "Ålesundromaner", enkeltflanerier: "Flanerier til kaffen", flanerier: "Flanerisamlinger", krim: "Ålesundkrim", sakprosa: "Sakprosa", biografier: "Flaneriportretter", serier: "Ålesunds nye historie", selvutvikling: "Selvutvikling", univers: "JJ's Univers", kin: "KIN Kvinner", aafk: "AaFK-bøker", sunnmoringer: "Bøker for sunnmøringer", kvinner: "Kvinnebøker", zanzibar: "Zanzibarbøker" };
+const FANENOTAT = { kvinnesunnmore: "76 korte fortellinger om kvinner som bygde Sunnmøre, fra bronsealderen til i dag. Prologen og de 17 første er ute nå, og en ny kommer hver mandag.", serier: "Ti deler i fire bind. Del 1 er ute nå, og en ny del kommer annenhver måned. Den siste kommer 22. juli 2028.", kvinner: "Bind 2 kommer 26. februar og bind 3 24. april.", krim: "Del 2 kommer 16. januar og del 3 13. februar.", zanzibar: "Del 2 kommer 30. januar, del 3 27. februar og del 4 27. mars." };
+const UNDER = { kommune: "Ålesund kommune-trilogien", kvinnesunnmore: "Kvinnene som bygde Sunnmøre", romaner: "Ålesundromaner", enkeltflanerier: "Flanerier til kaffen", flanerier: "Flanerisamlinger", krim: "Ålesundkrim", sakprosa: "Sakprosa", biografier: "Flaneriportretter", serier: "Ålesunds nye historie", selvutvikling: "Selvutvikling", univers: "JJ's Univers", kin: "KIN Kvinner", aafk: "AaFK-bøker", sunnmoringer: "Bøker for sunnmøringer", kvinner: "Kvinnebøker", zanzibar: "Zanzibarbøker" };
 // Navn som er annerledes under Andre bøker
 const UNDER_ANDRE = { krim: "Krim" };
 // Underfaner som bare finnes under én hovedfane
-const BARE = { zanzibar: "alesund", kommune: "alesund", enkeltflanerier: "alesund", univers: "andre", kin: "alesund", aafk: "alesund", sunnmoringer: "alesund", kvinner: "alesund" };
+const BARE = { kvinnesunnmore: "alesund", zanzibar: "alesund", kommune: "alesund", enkeltflanerier: "alesund", univers: "andre", kin: "alesund", aafk: "alesund", sunnmoringer: "alesund", kvinner: "alesund" };
 const navn = (h, k) => (h === "andre" && UNDER_ANDRE[k]) || UNDER[k];
-const KODE = { zanzibar: "ZAN", kommune: "KOM", enkeltflanerier: "ENK", alesund: "ÅL", andre: "AN", flanerier: "FLA", krim: "KRI", sakprosa: "SAK", biografier: "BIO", serier: "SER", romaner: "ROM", selvutvikling: "SEL", univers: "JJU", kin: "KIN", aafk: "AFK", sunnmoringer: "SUN", kvinner: "KVI" };
+const KODE = { kvinnesunnmore: "KSM", zanzibar: "ZAN", kommune: "KOM", enkeltflanerier: "ENK", alesund: "ÅL", andre: "AN", flanerier: "FLA", krim: "KRI", sakprosa: "SAK", biografier: "BIO", serier: "SER", romaner: "ROM", selvutvikling: "SEL", univers: "JJU", kin: "KIN", aafk: "AFK", sunnmoringer: "SUN", kvinner: "KVI" };
 
 /* ============================================================
    BØKENE. Ny bok = kopier en blokk og fyll ut.
@@ -452,6 +529,468 @@ Han har ikke sjekket. Han har bare gått her. Havlufta, vestavinden, brosteinen,
     teaser: `På Hellebroa har han fremdeles tenkt å gå hjem, med gitaren på ryggen etter en kveld der folk har sunget med på «Sunn Møring». Ved Dirty Nelly begynner noen å synge den igjen. Han kunne gått inn. Han går videre.
 
 Historien bak sangen, i tjue korte flanerier: om å være full som en alke ute på fjorden, om hvor du er fra, om pepper, femten tusen, nasjonalsangen og spørsmålet alle låtskrivere får til slutt: Har du skrevet noe annet?` },
+  { kfarge: "#d62839", tittel: "Gullringen i Ulstein", undertittel: "Prolog", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-0.html", serie: "Kvinnene som bygde Sunnmøre, prolog", lesetid: "ca. 3 min",
+    omslagssitat: "Jeg hadde tenkt å begynne med et navn.",
+    teaser: `Jeg hadde tenkt å begynne med et navn. Det første jeg fant, var en ring. Den kom fra ei gravrøys i Ulstein. Sammen med ringen ble det funnet deler av en bronsespenne, og i oversikten over kulturminnene står funnet som ei kvinnegrav fra de første to hundre årene etter Kristus.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { kfarge: "#0077b6", tittel: "Gørvels regnskap", undertittel: "Kapittel 1 · Én linje å følge", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-1.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 1 av 76", lesetid: "ca. 3 min",
+    omslagssitat: "På ei side i Gørvel Fadersdotters regnskap fra 1563 står Runde oppført med elleve våger fisk.",
+    teaser: `På ei side i Gørvel Fadersdotters regnskap fra 1563 står Runde oppført med elleve våger fisk. Jeg hadde ventet et dokument om gods, og gods er et ord som får meg til å se for meg en bygning med flere vinduer enn noen husmor kan holde rene i løpet av et vanlig liv. Her kommer det fisk.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { kfarge: "#2e7d32", tittel: "Skrinet på Sandbakken", undertittel: "Kapittel 2 · Én linje å følge", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-2.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 2 av 76", lesetid: "ca. 3 min",
+    omslagssitat: "Skrinet er 31 centimeter langt, 22 bredt og 17 høyt.",
+    teaser: `Skrinet er 31 centimeter langt, 22 bredt og 17 høyt. Det går an å måle opp på et frokostbord, og man skal være temmelig tilbakeholden ved frokosten for å få alt sitt innenfor de målene. Sandbakkepålina hadde jordmorutstyret sitt i det. Til gjengjeld hadde hun god bruk for resten av bygda.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { kfarge: "#e06f00", tittel: "Protokollen som brant", undertittel: "Kapittel 3 · Én linje å følge", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-3.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 3 av 76", lesetid: "ca. 3 min",
+    omslagssitat: "Den første kvinnen i Ålesund kommunestyre kom seg inn i protokollen.",
+    teaser: `Den første kvinnen i Ålesund kommunestyre kom seg inn i protokollen. Så brant den. Den finnes fremdeles, men er så skadet at det ikke går an å tyde hvilke saker Karla Barstad var med på å behandle. Valgstyreprotokollen har derimot bevart navnet hennes, og den tar oss helt fram til stolen i 1901. Der må vi bli stående.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { kfarge: "#8338ec", tittel: "Resepsjonen på Grand", undertittel: "Kapittel 4 · Én linje å følge", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-4.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 4 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "I Norsk digitalt fangearkiv står det oldfrue i rubrikken for yrke.",
+    teaser: `I Norsk digitalt fangearkiv står det oldfrue i rubrikken for yrke. Litt lenger nede står det at Jonlea Nordal Kristensen arbeidet i resepsjonen og ved sentralbordet på Grand Hotel i Ålesund. Det er et yrke der det hjelper å kjenne navn: å vite hvem som skal ha hvilken beskjed, og holde beskjedene fra hverandre mens telefonen ringer igjen.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { kfarge: "#c2185b", tittel: "Rannveig, med liten skrift", undertittel: "Kapittel 5 · Én linje å følge", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-5.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 5 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Jeg fant Rannveig i en artikkel om sønnen hennes.",
+    teaser: `Jeg fant Rannveig i en artikkel om sønnen hennes. Han hadde fått mange avsnitt. Hun sto ved siden av faren under opplysningene om slekta. Så kommer et opprørsfølge til Bjarkøy i 1095, garden og et langskip blir brent, og Vidkunn og faren må rømme. Det første jeg lurer på, er hvor Rannveig var.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { kfarge: "#00897b", tittel: "Det første svaret", undertittel: "Kapittel 6 · Én linje å følge", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-6.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 6 av 76", lesetid: "ca. 3 min",
+    omslagssitat: "Før Anne Mogensdatter Løset tilsto, holdt hun fast ved at hun var uskyldig.",
+    teaser: `Før Anne Mogensdatter Løset tilsto, holdt hun fast ved at hun var uskyldig. Den opplysningen får stå for seg selv en stund. Det som kom etterpå, fikk langt bedre plass i rettens papirer. Der finnes navn, datoer, forklaringer og fortellinger om hva vitner mente at hun kunne gjøre, og til slutt en tilståelse.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { kfarge: "#1d3a8a", tittel: "En søster i Brødrene", undertittel: "Kapittel 7 · Én linje å følge", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-7.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 7 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Få firmanavn kan få et menneske til å høres ut som en feilføring like effektivt som Brødrene Sperre.",
+    teaser: `Få firmanavn kan få et menneske til å høres ut som en feilføring like effektivt som Brødrene Sperre. Bedriften ble grunnlagt av brødre på Ellingsøya i 1930-årene. Da en journalist mange tiår seinere spurte den daglige lederen hvem som drev den, omfattet svaret hennes to brødre, en onkel og henne selv. Firmanavnet kom helskinnet gjennom intervjuet.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { kfarge: "#8a6d00", tittel: "Mellom to mannsnavn", undertittel: "Kapittel 8 · Én linje å følge", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-8.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 8 av 76", lesetid: "ca. 3 min",
+    omslagssitat: "I Tusvika står det ei enke mellom to menn.",
+    teaser: `I Tusvika står det ei enke mellom to menn. Den første heter Mads, den andre Peder. Leser man fort nok, kommer man seg fra faren til sønnen uten å legge merke til at handelen i mellomtida ble drevet av Boel Larsdatter Smith. Hun kom fra Larsgarden i Borgund.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { kfarge: "#6d4c41", tittel: "Det andre testamentet", undertittel: "Kapittel 9 · Én linje å følge", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-9.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 9 av 76", lesetid: "ca. 3 min",
+    omslagssitat: "I en undersøkelse av de bevarte middelalderbrevene om Giskeætten står det tre tall etter navnet Margareta Nikolasdatter.",
+    teaser: `I en undersøkelse av de bevarte middelalderbrevene om Giskeætten står det tre tall etter navnet Margareta Nikolasdatter. Null. Én. To. Null brev til henne i det materialet som ble gjennomgått. Ett fra henne. To som gjelder henne.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { kfarge: "#d62839", tittel: "Trettifem år før fabrikken", undertittel: "Kapittel 10 · Én linje å følge", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-10.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 10 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "1853 står først i Devoldfabrikkens egen historie, og det er lett å skjønne hvorfor.",
+    teaser: `1853 står først i Devoldfabrikkens egen historie, og det er lett å skjønne hvorfor. Ole Andreas Devold kommer hjem med maskiner, setter i gang og får en virksomhet som seinere flytter til Langevåg og vokser. En strikkemaskin og fire håndvevstoler er god oppakning for en mann som skal inn i et jubileumsskrift.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { kfarge: "#0077b6", tittel: "Det het Mokken", undertittel: "Kapittel 11 · Én linje å følge", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-11.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 11 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Folk sier at de skal innom butikken.",
+    teaser: `Folk sier at de skal innom butikken. I Sykkylven sa de at de skulle innom Mokken. Margrethe Utgård overtok eiendommen etter faren i 1961, og to år seinere drev hun damekonfeksjonsforretning der. Faren, Ole T. Lied, hadde etablert Fønix i 1915 og seinere satt opp bygget.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { kfarge: "#2e7d32", tittel: "Kake og regnskap", undertittel: "Kapittel 12 · Én linje å følge", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-12.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 12 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Det første Marianne Walderhaug tok til med i familiebakeriet, var regnskapet.",
+    teaser: `Det første Marianne Walderhaug tok til med i familiebakeriet, var regnskapet. Hun hadde bodd utenlands og kom hjem uten å tenke at hun skulle overta bakeriet, fortalte hun i et intervju i 2013. Hun likte å lage kaker. Jeg hadde ordnet resten av historien før jeg kom så langt. Ei som liker å lage kaker, går naturligvis inn på kjøkkenet.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { kfarge: "#e06f00", tittel: "Fra skolen til formannskapet", undertittel: "Kapittel 13 · Én linje å følge", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-13.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 13 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "– Når blir det gjort?",
+    teaser: `Da Eva Vinje Aurdal ble Ålesunds første kvinnelige ordfører i 2015, fortalte hun fagbladet Utdanning at hun kom til å savne elevene, skolen og kollegene. Så kom hun inn på vedlikeholdet av skolebygningene. Det er en presis måte å bytte jobb på.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { kfarge: "#8338ec", tittel: "Etter møtet", undertittel: "Kapittel 14 · Én linje å følge", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-14.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 14 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Marie Aase tok sakene med seg ut i korridoren.",
+    teaser: `Marie Aase tok sakene med seg ut i korridoren. Inne i heradsstyret sa hun hva hun mente. Ute i gangen fortsatte hun med dem hun trengte å få med seg. Hun fortalte det til Sissel Brunstad, som intervjuet henne for radio i 1986.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { kfarge: "#c2185b", tittel: "Adressen i Kårstavegen", undertittel: "Kapittel 15 · Én linje å følge", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-15.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 15 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Kårstavegen 12 er ei opplysning jeg vanligvis ville hoppet over for å komme til det som hendte.",
+    teaser: `Kårstavegen 12 er ei opplysning jeg vanligvis ville hoppet over for å komme til det som hendte. Lovise Heggen bygde huset i 1937. Samme år var hun med på å starte kvinnegruppa i Volda Arbeidarlag og ble valgt inn i heradsstyret.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { kfarge: "#00897b", tittel: "Da mor brente erter", undertittel: "Kapittel 16 · Én linje å følge", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-16.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 16 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "I 2025 fortalte Petra Folkestadås at mora brente erter til kaffe under krigen.",
+    teaser: `I 2025 fortalte Petra Folkestadås at mora brente erter til kaffe under krigen. Jeg leste det med en kopp ved siden av meg og kom på at kaffevannet ennå var varmt. Jeg hadde løst min del av kaffehistorien ved å trykke på en knapp.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { kfarge: "#1d3a8a", tittel: "Det som får plass på ei lenke", undertittel: "Kapittel 17 · Én linje å følge", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-17.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 17 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "En ny unge skal begynne på mandag.",
+    teaser: `En fisker. En fiskebåt. Et skipsverft. Bruer. Den gamle steinkirka. Svinøy fyr. En lundefugl. Mellom motivene bumerker fra blant annet Remøy, Moltu og Runde. Det er Herøy kommunes ordførerkjede. Jeg brukte en stund på å flytte blikket rundt det.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2026-12-28", kfarge: "#8a6d00", tittel: "Samme sted, to ganger", undertittel: "Kapittel 18 · Fra samme ståsted", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-18.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 18 av 76", lesetid: "ca. 3 min",
+    omslagssitat: "Det første fotografiet burde få ei hel side, og det andre siden rett overfor.",
+    teaser: `Det første fotografiet burde få ei hel side, og det andre siden rett overfor. På det første står huset til familien Svendsen i Ålesund. På det andre har byen brent. Viti forteller at Margrethe Svendsen fotograferte huset og atelieret fra samme vinkel før og etter brannen.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-01-04", kfarge: "#6d4c41", tittel: "Før det ble stille", undertittel: "Kapittel 19 · Fra samme ståsted", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-19.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 19 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Berthe Canutte Aarflot hadde sju barn.",
+    teaser: `Berthe Canutte Aarflot hadde sju barn. Når det står at hun skrev i ledige stunder, lurer jeg på hva den som skrev det, regnet som en ledig stund. Det var sønnen Johannes som fortalte hvordan mange av sangene ble til.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-01-11", kfarge: "#d62839", tittel: "En avis trenger en onkel", undertittel: "Kapittel 20 · Fra samme ståsted", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-20.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 20 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "I september 1887 skrev Synnøve Riste til onkelen sin og ba ham starte et blad.",
+    teaser: `I september 1887 skrev Synnøve Riste til onkelen sin og ba ham starte et blad. I oktober lå det første nummeret av Vestmannen ute. Det er en oppmuntrende tidslinje for alle som har tenkt å starte avis, og en nokså villedende tidslinje for alle som har tenkt å fortsette med det. Onkelen het Maurits Aarflot og eide et trykkeri.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-01-18", kfarge: "#0077b6", tittel: "Reiseklar i Seljebakken", undertittel: "Kapittel 21 · Fra samme ståsted", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-21.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 21 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Ryggsekken er det første jeg ser.",
+    teaser: `Ryggsekken er det første jeg ser. Alle jeg kjenner som har kjøpt en ordentlig ryggsekk, har hatt lyst til å vise den fram før de har funnet ut hvordan den skal pakkes. Men her har de reiseveske også. Og de har gått til fotografen. I kulturmiljøplanen for Volda står det at bildet ble tatt omkring 1910.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-01-25", kfarge: "#2e7d32", tittel: "Marie i radioen", undertittel: "Kapittel 22 · Fra samme ståsted", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-22.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 22 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "En radio fra barndommen gjør et menneske omtrent så stort som hullene foran høyttaleren.",
+    teaser: `En radio fra barndommen gjør et menneske omtrent så stort som hullene foran høyttaleren. Derfra går stemmen ut i hele rommet. I 1950- og 1960-årene skrev Marie Takvam viser og manus for Barnetimen for de minste. Hun kom inn i hus der ingen hadde oppsøkt et dikt noen gang.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-02-01", kfarge: "#e06f00", tittel: "Når Aco er på plass", undertittel: "Kapittel 23 · Fra samme ståsted", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-23.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 23 av 76", lesetid: "ca. 3 min",
+    omslagssitat: "I et fotografi fra Stordal står tre kvinner utenfor et trehus.",
+    teaser: `I et fotografi fra Stordal står tre kvinner utenfor et trehus. To står tett ved døra. Den tredje står litt lenger ute, i hatt og mørk frakk. Det er Amanda Cecilie Olsen. Året er 1958. Hun har vært pensjonist i ett år og er på reportasjereise. Kvinnen i døråpningen står med armene i kors.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-02-08", kfarge: "#8338ec", tittel: "Hvem får plass i rommet", undertittel: "Kapittel 24 · Fra samme ståsted", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-24.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 24 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Helst før noen hadde ryddet unna koppene.",
+    teaser: `På et studiobilde står mikrofonen der den skal stå, og den som synger, ser ut som om hun har sunget sangen siden før hun kom inn døra. Det man i virkeligheten bruker kvelden på, ligger utenfor ramma. Ta bort fotografen, så kommer det snart noen som spør om det går an å prøve det samme partiet én gang til.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-02-15", kfarge: "#c2185b", tittel: "Seks tiår før første bok", undertittel: "Kapittel 25 · Fra samme ståsted", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-25.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 25 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Anna Sandnes ga ut Basta Bom som sekstiåring.",
+    teaser: `Anna Sandnes ga ut Basta Bom som sekstiåring. Jeg hadde tenkt å skrive at hun omsider våget å debutere. Da hadde jeg gitt henne seksti års nøling på bekostning av et helt liv jeg foreløpig vet svært lite om. Hun kom fra gard i Syvde, gikk handelsskole og hadde arbeid av det slaget biografien samler under datidens vanlige kvinneyrker.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-02-22", kfarge: "#00897b", tittel: "Framme i Paris med ei løe", undertittel: "Kapittel 26 · Fra samme ståsted", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-26.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 26 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Skulle jeg låne ei løe, ville jeg gått inn i den.",
+    teaser: `Skulle jeg låne ei løe, ville jeg gått inn i den. Marianne Heske tok den med seg. Gjerdeløa sto i ei fjellside i Tafjord. I 1980 fikk hun låne den av Alfred og Vigdis Selboskar. Det var ei laftet utløe fra 1600-tallet, og et lokalt arbeidslag hjalp til med å ta den ned og laste den på bilen.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-03-01", kfarge: "#1d3a8a", tittel: "Portrettet som gikk hjem", undertittel: "Kapittel 27 · Fra samme ståsted", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-27.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 27 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Camilla Erichsen tok svenneprøven i mars 1933.",
+    teaser: `Camilla Erichsen tok svenneprøven i mars 1933. Høsten samme år fikk hun håndverkerbrev. Et sted mellom de to opplysningene mister jeg tålmodigheten og åpner atelieret hennes for henne. Kildene er mer omstendelige. Det kan ha vært i 1933. Det kan ha vært i 1934.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-03-08", kfarge: "#8a6d00", tittel: "Plassen øverst på sida", undertittel: "Kapittel 28 · Fra samme ståsted", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-28.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 28 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Hanna Relling Berg bestemte seg for å bli journalist om bord i et Aeroflot-fly.",
+    teaser: `Hanna Relling Berg bestemte seg for å bli journalist om bord i et Aeroflot-fly. Det fortalte hun til Medier24. Hun var på reise i Sovjetunionen. Det er en annen måte å komme inn i lokaljournalistikken på enn å gå inn døra på et lokalkontor, og før hun kom til Ørsta og Volda, arbeidet hun blant annet i Karmøybladet.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-03-15", kfarge: "#6d4c41", tittel: "Ei scene i tranfabrikken", undertittel: "Kapittel 29 · Fra samme ståsted", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-29.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 29 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Og bestefaren kan ha tatt med seg mer stoff enn han trenger.",
+    teaser: `Det skal et nokså spesielt menneske til for å stå i en forlatt tranfabrikk og begynne å tenke på hvor publikum skal sitte. Astrid Overaa sto i den gamle fabrikken i Molovegen sommeren 1996, ifølge stedets egen historikk. Hun ville skape en scene for musikk og teater, og et sted der flere generasjoner kunne møtes.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-03-22", kfarge: "#d62839", tittel: "Et vindu mot sjøen", undertittel: "Kapittel 30 · Fra samme ståsted", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-30.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 30 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "På Humla døde Anna Skeide i 1980.",
+    teaser: `På Humla døde Anna Skeide i 1980. Samlingen Timen før natt kom året etter. Først dør et menneske. Så står det ei bok til ved siden av de andre. Anna var født i Ørsta, arbeidet ei tid på meieri og bodde noen år i Herøy før familien flyttet til Ålesund i 1939.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-03-29", kfarge: "#0077b6", tittel: "Hvem skal preke?", undertittel: "Kapittel 31 · Fra samme ståsted", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-31.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 31 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Konfirmantene fra 1954 skulle tilbake til Hareid kirke femti år seinere.",
+    teaser: `Konfirmantene fra 1954 skulle tilbake til Hareid kirke femti år seinere. Mange av dem hadde nok å tenke på med hvem de kom til å kjenne igjen. Noen måtte i stedet ta stilling til om de ville komme i det hele tatt.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-04-05", kfarge: "#2e7d32", tittel: "Se til kyrne", undertittel: "Kapittel 32 · Fra samme ståsted", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-32.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 32 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "I katalogen til Inger Karin Giskeødegård står tittelen Sjå til kyrne.",
+    teaser: `I katalogen til Inger Karin Giskeødegård står tittelen Sjå til kyrne. Den kan leses som en beskjed jeg burde fått før jeg satte meg ned. Hun er født i Langevåg og har arbeidet med sunnmørslandskapet i mange år. Kyrne på Giske og gatene i Ålesund får plass i det samme kunstnerskapet.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-04-12", kfarge: "#e06f00", tittel: "En stemme på den andre sida", undertittel: "Kapittel 33 · Fra samme ståsted", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-33.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 33 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Ei budeie kunne synge til ei annen budeie langt borte.",
+    teaser: `Ei budeie kunne synge til ei annen budeie langt borte. Man kjente igjen hvem som sang, fordi hver hadde sin melodi. Jeg har brukt mye av livet på å skrive melodier som får lov til å være litt uklare om hva de vil. Her kunne ei melodilinje fortelle hvem du var, og at alt sto bra til.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-04-19", kfarge: "#8338ec", tittel: "Regn under glasstaket", undertittel: "Kapittel 34 · Fra samme ståsted", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-34.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 34 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Et glasstak gjør at man kan gå tørrskodd gjennom et rom.",
+    teaser: `Et glasstak gjør at man kan gå tørrskodd gjennom et rom. Det er en egenskap jeg setter pris på i Ålesund. Jeg var derfor litt usikker på hva jeg skulle mene om et kunstverk som fikk det til å regne der inne. Hvis det var dette man ville oppnå, hadde byen allerede gjort mye av forarbeidet.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-04-26", kfarge: "#c2185b", tittel: "Seks minutter på Ullevaal", undertittel: "Kapittel 35 · Fra samme ståsted", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-35.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 35 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "De fortsetter å spille.",
+    teaser: `6. minutt. Katarina Dybvik Sunde scorer. 1–0 til Ålesund i cupfinalen 6. september 2026. Det står i kamprapporten. På resultatlinja står 3–1 til Brann, og alt sammen kan skrives på tre linjer. Følger du ditt eget lag, får du likevel to helt forskjellige ettermiddager ut av de linjene. Jeg skrev «Sunn Møring» i 1983.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-05-03", kfarge: "#00897b", tittel: "Et annet navn på lagoppstillingen", undertittel: "Kapittel 36 · Fra samme ståsted", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-36.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 36 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Før jeg leter videre, setter jeg en ring rundt navnet hun selv bruker når hun forteller.",
+    teaser: `Silvana Kalvoa. Jeg leser navnet som et navn fra Roma. På Hatlane heter hun Sif Kalvø. Historien står hos Sunnmøre Fotballkrets. Hun vokste opp med fotball i nabolaget og spilte til hun kom i den alderen da reglene satte sluttstrek for jenter.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-05-10", kfarge: "#1d3a8a", tittel: "Den syttende stemmen", undertittel: "Kapittel 37 · Fra samme ståsted", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-37.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 37 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Det sikreste tallet i orgelhistorien fra Ulstein er seksten.",
+    teaser: `Det sikreste tallet i orgelhistorien fra Ulstein er seksten. Så mange stemmer fikk orgelet som ble vigslet 20. februar 1977. Nemnda hadde valgt et instrument med sytten. Økonomien tok den siste. Jeg har vært gjennom nok lydprøver til å vite hvor fort én enkelt lyd kan koste ei halv arbeidsøkt.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-05-17", kfarge: "#8a6d00", tittel: "Det været kostet", undertittel: "Kapittel 38 · Når været skifter", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-38.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 38 av 76", lesetid: "ca. 3 min",
+    omslagssitat: "På postkortet fra Lorcheneset er det oppholdsvær.",
+    teaser: `På postkortet fra Lorcheneset er det oppholdsvær. Det har vært oppholdsvær der i mer enn hundre år. Kortet er udatert. Aalesund Filatelistklubb anslår at motivet er fra omkring 1920 og plasserer det på Rønnebergs tørkeplass, og for å forklare hvor det er, viser de til rutebilstasjonen.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-05-24", kfarge: "#6d4c41", tittel: "Hvor mange torsk?", undertittel: "Kapittel 39 · Når været skifter", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-39.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 39 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "En ingeniør ville vite hvor mange torsk som hadde svømt innenfor et bestemt område i Atlanterhavet i en bestemt periode.",
+    teaser: `En ingeniør ville vite hvor mange torsk som hadde svømt innenfor et bestemt område i Atlanterhavet i en bestemt periode. Spørsmålet kom til bibliotekaren. Berit Hilde Hjertø fortalte om det mange år seinere. Hun arbeidet da hos Norsk Hydro, og blant det hun hadde å hjelpe seg med, var telefonkatalogen. Hun må ha begynt forsiktig.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-05-31", kfarge: "#d62839", tittel: "Frivakt", undertittel: "Kapittel 40 · Når været skifter", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-40.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 40 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "På bildet fra hennes første tur er Maria Espeseth Sævik fjorten år.",
+    teaser: `På bildet fra hennes første tur er Maria Espeseth Sævik fjorten år. Turen gikk til fiskefeltene utenfor Irland. Da jeg var fjorten, syntes jeg det var dristig å gå av bussen på et stopp jeg ikke kjente. Fordelen med en slik ekspedisjon er at det kommer en ny buss.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-06-07", kfarge: "#0077b6", tittel: "Båten som lå utenfor Giske", undertittel: "Kapittel 41 · Når været skifter", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-41.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 41 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Det ligger en båt utenfor Giske mens Ragnhild Erlingsdatter skal føde.",
+    teaser: `Det ligger en båt utenfor Giske mens Ragnhild Erlingsdatter skal føde. Inne på gården er det bruk for en prest. Ute på båten finnes det en. Så langt har sagaen lagt til rette for et kort og enkelt ærend. Presten vil ha med seg en annen.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-06-14", kfarge: "#2e7d32", tittel: "Den elektriske kokeboka", undertittel: "Kapittel 42 · Når været skifter", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-42.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 42 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Jeg ble ledet inn på kjøkkenet av en bil.",
+    teaser: `Jeg ble ledet inn på kjøkkenet av en bil. I en reportasje fra Geiranger sto det om en Buick som hadde fraktet melk mellom setrene og bygda, og som seinere var kommet inn i resepsjonen på Hotel Union. En resepsjon er et sted der folk står og venter på å få et rom.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-06-21", kfarge: "#e06f00", tittel: "En baug å venne seg til", undertittel: "Kapittel 43 · Når været skifter", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-43.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 43 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Det er noe tillitvekkende ved en skipsbaug så lenge den ligner på en skipsbaug.",
+    teaser: `Det er noe tillitvekkende ved en skipsbaug så lenge den ligner på en skipsbaug. Den på Bourbon Orca får meg til å gå rundt for å se om jeg står ved riktig ende. Det var det første fartøyet som ble levert med Ulsteins X-BOW, skipsformen som ble introdusert i 2005. Baugen heller innover.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-06-28", kfarge: "#8338ec", tittel: "En øy vest for Vestlandet", undertittel: "Kapittel 44 · Når været skifter", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-44.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 44 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Jeg tegner en strek fra Sunnmøre til Orknøyene.",
+    teaser: `Jeg tegner en strek fra Sunnmøre til Orknøyene. Den har den fordelen framfor en sjøreise at det går an å drikke kaffe underveis uten å søle. Så gjør jeg en feil som er så liten at den knapt synes på papiret. Jeg begynner å tro at streken viser hvor Ingebjørg Finnsdotter dro. Det jeg har, er en slektsforbindelse.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-07-05", kfarge: "#c2185b", tittel: "Skiltet i salongen", undertittel: "Kapittel 45 · Når været skifter", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-45.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 45 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Rita Christina Sævik fikk laget et skilt i stål til salongen på fiskebåten Christina E.",
+    teaser: `Rita Christina Sævik fikk laget et skilt i stål til salongen på fiskebåten Christina E. På det sto det «Vi gir oss aldri». Da hun fortalte om skiltet, hadde jeg allerede lest om nota. Hadde jeg kommet om bord og sett skiltet først, ville jeg trodd at det hang der for å få andre til å arbeide hardere.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-07-12", kfarge: "#00897b", tittel: "En knapp mil", undertittel: "Kapittel 46 · Når været skifter", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-46.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 46 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Fra «Herø» til «Leganger» er det en knapp mil, skriver Magdalene Thoresen i Billeder fra Vestkysten af Norge.",
+    teaser: `Fra «Herø» til «Leganger» er det en knapp mil, skriver Magdalene Thoresen i Billeder fra Vestkysten af Norge. Hun er på vei til det vi i dag kaller Leikong, på Gurskøya, og i samme avsnitt har menneskene på den andre siden av mila fått et annet lynne.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-07-19", kfarge: "#1d3a8a", tittel: "Fjøset ved lyset", undertittel: "Kapittel 47 · Når været skifter", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-47.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 47 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Da Ulla fyr fikk bolighus i 1887, fikk det også uthus og fjøs.",
+    teaser: `Da Ulla fyr fikk bolighus i 1887, fikk det også uthus og fjøs. Fyret var tatt i bruk til vinterfisket tretten år tidligere. Nå ble det en familiestasjon. Jeg har sett på mangt et fyr uten å tenke på at det trengte et fjøs, antagelig fordi jeg har tenkt meg hjem samme dag.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-07-26", kfarge: "#8a6d00", tittel: "Litt gult ved nakken", undertittel: "Kapittel 48 · Når været skifter", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-48.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 48 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "På siste lysbilde i en presentasjon fra Møreforsking står Wenche Emblem Larssen med en fisk i hver hånd.",
+    teaser: `På siste lysbilde i en presentasjon fra Møreforsking står Wenche Emblem Larssen med en fisk i hver hånd. Jeg pleier å avslutte en presentasjon med å takke for meg. Det hadde tatt en annen vending om jeg samtidig måtte holde to fisker over et kar. Larssen ledet et prosjekt om frysing av hvitfisk i saltlake.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-08-02", kfarge: "#6d4c41", tittel: "To barn ble igjen", undertittel: "Kapittel 49 · Når været skifter", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-49.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 49 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Da Berte Knudsdotter begynte på jordmorskolen i Kristiania i 1828, hadde hun to barn.",
+    teaser: `Da Berte Knudsdotter begynte på jordmorskolen i Kristiania i 1828, hadde hun to barn. De var hos slektninger mens hun gikk på skolen. Mannen ble med til byen og fikk arbeid på et bryggeri. Opplysningene står i kulturmiljøplanen for Fjord kommune, så pent etter hverandre at det er lett å tro at de kom på plass i den rekkefølgen.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-08-09", kfarge: "#d62839", tittel: "Et navn under brevet", undertittel: "Kapittel 50 · Når været skifter", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-50.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 50 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "I Wisconsin kjøpte de ei ku for tjuetre dollar.",
+    teaser: `I Wisconsin kjøpte de ei ku for tjuetre dollar. Dagen etter kalvet den. Hadde jeg skrevet hjem fra et fremmed land med en slik opplysning, ville jeg satt den først.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-08-16", kfarge: "#0077b6", tittel: "Den siste rutetabellen", undertittel: "Kapittel 51 · Når været skifter", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-51.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 51 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "En ny bru er åtte hundre meter lang.",
+    teaser: `En ny bru er åtte hundre meter lang. Ei melkekartong trenger bare å komme seg hjem. Må man hente den på fastlandet, begynner lengden på brua å bety noe. Står den i kjøledisken på Kjerstad, kan man være tilbake i bilen før man har rukket å tenke på det store prosjektet. Første del av Nordøyvegen åpnet i desember 2021.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-08-23", kfarge: "#2e7d32", tittel: "Funnsted og dato", undertittel: "Kapittel 52 · Når været skifter", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-52.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 52 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "På ordførerkjedet i Herøy har lundefuglen sin egen lenke, og der har den vært siden 1987.",
+    teaser: `På ordførerkjedet i Herøy har lundefuglen sin egen lenke, og der har den vært siden 1987. En annen lundefugl kom i posten til Runde Miljøsenter og fikk plass i fryseboksen. Da Nærnett kom til miljøsenteret i februar 2026, viste marinbiolog Mathilde Oddekalv dem inn i et lite våtrom. I fryseboksen lå fuglene i poser merket med funnsted og dato.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-08-30", kfarge: "#e06f00", tittel: "Nøkkelen på Knivsflå", undertittel: "Kapittel 53 · Når været skifter", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-53.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 53 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Thore var seks år og husket at mora gråt da hun låste døra.",
+    teaser: `Thore var seks år og husket at mora gråt da hun låste døra. På armen bar hun lillesøsteren hans. Det var i 1898, og de skulle flytte fra Knivsflå. Første gang jeg skrev om ungen på armen, het hun Inga Ulstein og var styreleder på et skipsverft.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-09-06", kfarge: "#8338ec", tittel: "Skjørtekanten", undertittel: "Kapittel 54 · Når været skifter", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-54.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 54 av 76", lesetid: "ca. 3 min",
+    omslagssitat: "Asbjørg fikk tak i skjørtekanten til bestemora.",
+    teaser: `Asbjørg fikk tak i skjørtekanten til bestemora. Hun var åtte år og bodde nede ved sjøen i Fjørå. Det var natt til 7. april 1934 da steinmassene fra Langhammaren gikk i Tafjorden. I intervjuet hun ga til Aftenposten mange år etterpå, er det mørkt og glatt der de løper oppover mot smia i nattøyet. Så slår sjøen over henne.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-09-13", kfarge: "#c2185b", tittel: "Den østlige grava", undertittel: "Kapittel 55 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-55.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 55 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Her har noen fått øye på den i jorda.",
+    teaser: `Tre runde bronsespenner. Et rundt smykke. Perler. Slik begynte Fiskåholmen for meg, med noen små ting lagt fram for fotografering. Jeg har den uvanen at jeg vil feste gamle spenner på noe. Får jeg se forsiden, vil jeg se baksiden. Får jeg se baksiden, lurer jeg på hvem som kunne feste dem uten speil.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-09-20", kfarge: "#00897b", tittel: "Ti centimeter om gangen", undertittel: "Kapittel 56 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-56.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 56 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Tråden lå der til noen bøyde seg og tok den opp.",
+    teaser: `Først trenger vi en linjal. Prøven forskerne og håndverkerne vevde, er ti centimeter på hver side. Jeg målte opp et slikt kvadrat på pulten. Det gikk akkurat an å sette en kaffekopp der og fremdeles se litt av den ene streken. Så leste jeg hvor lang tid det hadde tatt å veve prøven. Seks og en halv time.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-09-27", kfarge: "#1d3a8a", tittel: "Til rutebåten på sykkel", undertittel: "Kapittel 57 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-57.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 57 av 76", lesetid: "ca. 3 min",
+    omslagssitat: "Jeg stoler på ei bedriftshistorie som begynner med et transportproblem.",
+    teaser: `Jeg stoler på ei bedriftshistorie som begynner med et transportproblem. Ei dukkevogn kan man lage innendørs. Skal den selges, må den ut av huset, og skal den videre med rutebåten på Stranda, må noen få den dit før båten går. Da Bergit og Hans Slettvoll begynte hjemme i 1951, laget de blant annet kurver, dukkevogner og småmøbler.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-10-04", kfarge: "#8a6d00", tittel: "Året som står på forkledet", undertittel: "Kapittel 58 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-58.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 58 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Årstallet får vente til hun har vist meg kanten.",
+    teaser: `På forkledet står det 1852. Jeg tok det for et bryllupsår. Jeg hadde en anledning, ei brud og et helt selskap på beina før jeg kom til neste side hos Anne Kristin Moe. Der står det at Ane Ingebrigtsdatter Brudevold giftet seg i 1861. Gjestene kan trekke seg stille tilbake. Fotografiet viser Anes fulle navn sydd med hvit silke.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-10-11", kfarge: "#6d4c41", tittel: "Kjoler i den gamle skolen", undertittel: "Kapittel 59 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-59.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 59 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Britt Pettersen hadde tatt fire års utdanning i kjole- og draktsøm i Narvik.",
+    teaser: `Britt Pettersen hadde tatt fire års utdanning i kjole- og draktsøm i Narvik. Så kom hun til en gammel skolebygning i Velledalen og skulle få en kjoleproduksjon til å gå. Jeg har vært i gamle skoler der det alltid sto noe i veien, som regel en benk en voksen en gang hadde bestemt skulle stå akkurat der.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-10-18", kfarge: "#d62839", tittel: "Da sentralen gikk hjem", undertittel: "Kapittel 60 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-60.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 60 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Det gamle sentralbordet på Larsnes hang på veggen.",
+    teaser: `Det gamle sentralbordet på Larsnes hang på veggen. Det neste sto på golvet. Jeg ser det som et stort teknisk framskritt. Det var blitt mulig å sette seg. I rommet hang det også et veggur som viste alle døgnets tjuefire timer. Jeg ville antagelig sett mer på det enn på sentralbordet, særlig mot slutten av den andre vakta.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-10-25", kfarge: "#0077b6", tittel: "Opp på loftet", undertittel: "Kapittel 61 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-61.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 61 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Judith Bech fortalte at hun sydde sin første kjole som tiåring.",
+    teaser: `Judith Bech fortalte at hun sydde sin første kjole som tiåring. Før det hadde hun lært av mormora, som arbeidet på Vatne konfeksjon, og av mormoras søster Oddlaug Karlsen, som var designer og skredder.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-11-01", kfarge: "#2e7d32", tittel: "En plass der en kan se", undertittel: "Kapittel 62 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-62.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 62 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Kanskje om hva de skulle ha til middag.",
+    teaser: `På et fotografi fra Ålesund sitter Bjørg Torunn Ness og Randi Seines foran fire av dem som hadde fullført tegnspråkkurset deres. Bildet ble trykt i Døves Tidsskrift i 1976. Fire av deltakerne er med. Seksten hadde fullført. Hvor ville jeg satt meg i et rom der jeg skulle lære et språk jeg måtte se? Av gammel vane langt bak.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-11-08", kfarge: "#e06f00", tittel: "Ei seng ferdig til bruk", undertittel: "Kapittel 63 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-63.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 63 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Man kunne gå på kino i Volda og bidra til at noen en dag fikk ei sjukehusseng.",
+    teaser: `Man kunne gå på kino i Volda og bidra til at noen en dag fikk ei sjukehusseng. Da det nye sjukehuset skulle finansieres, gikk overskuddet fra kinodriften til formålet. Jeg ser for meg en kommunal sak der noen i fullt alvor har bestemt seg for å finansiere helsevesenet med en film.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-11-15", kfarge: "#8338ec", tittel: "Det begynte med et forkle", undertittel: "Kapittel 64 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-64.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 64 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Et gammelt forkle fra Ørskog var med på å bestemme hvordan ei brudegave til kronprinsesse Märtha skulle se ut.",
+    teaser: `Et gammelt forkle fra Ørskog var med på å bestemme hvordan ei brudegave til kronprinsesse Märtha skulle se ut. Jeg kjenner ingen lengre forfremmelse for et forkle. Et forkle skal ta imot det som ellers ville ødelagt klærne under.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-11-22", kfarge: "#c2185b", tittel: "Fra maskinen til panna", undertittel: "Kapittel 65 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-65.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 65 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Det står «gryteklart» i kommunens omtale av Sande Sjømat.",
+    teaser: `Det står «gryteklart» i kommunens omtale av Sande Sjømat. Et godt ord for den som kommer sulten hjem. Tre fjerdedeler av arbeidsdagen kan tilsynelatende avsluttes ved å rive av en plastfilm. Det er en annens arbeidsdag vi snakker om.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-11-29", kfarge: "#00897b", tittel: "Den gamle skolen på Voksa", undertittel: "Kapittel 66 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-66.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 66 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "På kartet er det kort mellom Sandsøya og Voksa, og det går vei over.",
+    teaser: `På kartet er det kort mellom Sandsøya og Voksa, og det går vei over. Jeg følger den med fingeren og havner ved den gamle skolen på Voksa, der Karin Flatøy Svarstad har tekstil- og ullverksted. Skolen og et grindbygg like ved huser kultursenteret. I programmet for 2026 finner jeg en lærer fra Isle of Man.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-12-06", kfarge: "#1d3a8a", tittel: "Et år etter norskkurset", undertittel: "Kapittel 67 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-67.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 67 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Det var med familien hun først ville snakke norsk.",
+    teaser: `Det var med familien hun først ville snakke norsk. Jennifer E. Klokk fortalte det selv i Årbok for Sykkylven i 2007. Hun kom fra Filippinene og bodde først hos tanta si på Åfarnes. Etter at hun giftet seg, flyttet hun til Sykkylven. Med familien til mannen hadde hun brukt engelsk, og det rakk et stykke.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-12-13", kfarge: "#8a6d00", tittel: "Hvem tok telefonen?", undertittel: "Kapittel 68 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-68.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 68 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Mens Aina Schiøtz kom til verden i doktorgården i Vanylven i 1947, ble faren kalt ut i sykebesøk.",
+    teaser: `Mens Aina Schiøtz kom til verden i doktorgården i Vanylven i 1947, ble faren kalt ut i sykebesøk. Mora, Herbjørg, og jordmora ble igjen. Det står i et intervju med Aina mer enn femti år seinere.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-12-20", kfarge: "#6d4c41", tittel: "Snu stolen", undertittel: "Kapittel 69 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-69.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 69 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "I Stordal er det endelig et fotografi med navn på alle.",
+    teaser: `I Stordal er det endelig et fotografi med navn på alle. Nærmest kamera står Eva Aasen, bak henne Anna Nyhaug. Jeg leste bildeteksten to ganger, mest av lettelse, og var nær ved å overse ordet som forteller hvor de er. Systua.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2027-12-27", kfarge: "#d62839", tittel: "Nitten uker", undertittel: "Kapittel 70 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-70.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 70 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Ti kvinner fikk arbeid på Ulstein Verft vinteren 1996.",
+    teaser: `Ti kvinner fikk arbeid på Ulstein Verft vinteren 1996. Før det hadde de tatt et kurs i platearbeid og sveising. Arbeidskontoret hadde satt det i gang etter at en artikkel i lokalavisa sommeren før fikk mange kvinner til å henvende seg om jobb i skipsindustrien.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2028-01-03", kfarge: "#0077b6", tittel: "Første sommer på kjøkkenet", undertittel: "Kapittel 71 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-71.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 71 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "En dag sommeren 2022 ble det rørt jordbær i det nye produksjonskjøkkenet på Storstova i Valldal.",
+    teaser: `En dag sommeren 2022 ble det rørt jordbær i det nye produksjonskjøkkenet på Storstova i Valldal. Gården kaller det en prøveproduksjon. Det ordet har jeg stor respekt for. Det gir arbeidet lov til å ta litt tid, og det er fortsatt mulig å komme ut med et brett og si at alle må smake før noen bestemmer seg.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2028-01-10", kfarge: "#2e7d32", tittel: "Før gitteret går opp", undertittel: "Kapittel 72 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-72.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 72 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "Onsdag kveld kom sekkene inn på lageret ved siden av Buda i Volda.",
+    teaser: `Onsdag kveld kom sekkene inn på lageret ved siden av Buda i Volda. Torsdag kunne folk komme og hente det de trengte. Mellom de to kveldene måtte noen åpne sekkene. Den slutningen trakk jeg selv og fikk den bekreftet hos Nærnett, som i mars 2024 besøkte Volda Røde Kors Omsorg på Spinneriet.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2028-01-17", kfarge: "#e06f00", tittel: "Hele døgnet", undertittel: "Kapittel 73 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-73.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 73 av 76", lesetid: "ca. 3 min",
+    omslagssitat: "Nederst står det ofte ei rute åpen.",
+    teaser: `Hele døgnet, året rundt. Slik står det i Ålesunds årsmelding for 2017 om avdelingen for kvinner og barn ved krisesenteret. Samme år hadde avdelingen flyttet inn i nye lokaler. Jeg har flyttet nok ganger til å vite hvor lett man kan kartlegge den delen av dagen da ingen finner tapen eller nøklene.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2028-01-24", kfarge: "#8338ec", tittel: "Plass til ei hånd", undertittel: "Kapittel 74 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-74.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 74 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "På et av bildene i intervjuet med Nicholine Nesset Lystad er det noen som måler et rør.",
+    teaser: `På et av bildene i intervjuet med Nicholine Nesset Lystad er det noen som måler et rør. Det er en handling jeg liker å se på et verft. Den går så langsomt at også den som aldri skal bygge et skip, kan skjønne hvorfor den blir gjort.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2028-01-31", kfarge: "#c2185b", tittel: "Fra Ringgata og ned mot sjøen", undertittel: "Kapittel 75 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-75.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 75 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "På planen fra 1915 er gatene rundt Ringgata tegnet med rette vinkler.",
+    teaser: `På planen fra 1915 er gatene rundt Ringgata tegnet med rette vinkler. De kom så langt som til planen. På kartet fra 1929 kjenner jeg meg bedre igjen. Det er en lettelse å oppdage at byen hadde problemer med å følge anvisningene også før jeg begynte å ferdes i den. Mora mi vokste opp i Ringgata.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
+  { utgis: "2028-02-07", kfarge: "#00897b", tittel: "Ringen i Ulstein", undertittel: "Kapittel 76 · Plass til ei hånd", hoved: "alesund", under: "kvinnesunnmore",
+    manus: "kvinnene-som-bygde-sunnmore-76.html", serie: "Kvinnene som bygde Sunnmøre, kapittel 76 av 76", lesetid: "ca. 2 min",
+    omslagssitat: "På bildet har ringen hele åpningen i behold.",
+    teaser: `På bildet har ringen hele åpningen i behold. Det var den jeg så først, lenge før jeg kom på at det var et fotografi og at jeg kunne gjøre åpningen så stor jeg ville. Jeg forstørret bildet. Et øyeblikk så det ut som om ringen kunne passet meg.
+
+Fra KVINNENE SOM BYGDE SUNNMØRE: 76 korte fortellinger om kvinner i sunnmørsk historie. En ny kommer hver uke.` },
   { kfarge: "#d62839", tittel: "Brillene som så alt", undertittel: "Et lite flaneri om briller, jenter og Skøyer’n", hoved: "alesund", under: "enkeltflanerier",
     manus: "brillene-som-sa-alt.html", lesetid: "ca. 9 min",
     omslagssitat: "Guri ventet seksti år, sendte én melding og kledde av meg hele alderdommen.",
@@ -1813,7 +2352,7 @@ BOKER.forEach(b => {
 
 // Omslaget tegnes likt for alle bøker. Bare fargen følger kategorien.
 // Klare, rene farger per kategori (alle har god nok kontrast mot den lyse omslagsbakgrunnen)
-const KATFARGE = { biografier: "#8338ec", krim: "#1d4ed8", romaner: "#d62839", flanerier: "#0f9d58",
+const KATFARGE = { kvinnesunnmore: "#c2185b", biografier: "#8338ec", krim: "#1d4ed8", romaner: "#d62839", flanerier: "#0f9d58",
   serier: "#0077b6", kommune: "#1b4965", zanzibar: "#e06f00", enkeltflanerier: "#2a9d8f", selvutvikling: "#9d4edd", univers: "#0a84c6", sakprosa: "#00897b", kin: "#c2185b", aafk: "#e06f00", sunnmoringer: "#2a9d8f", kvinner: "#c2185b" };
 // Enkeltbøker kan ha egen farge (kfarge), f.eks. hver del av Ålesunds nye historie
 const katfarge = b => b.kfarge || KATFARGE[b.under] || "#2c4a52";
@@ -1938,7 +2477,7 @@ function openBook(i) {
       ${PROTOTYPE && !b.kjop ? checkoutHTML(b) : ""}
       ${VIS_MANUS && b.manus ? `<button class="btn ghost readbtn" type="button" id="readBtn">Les boka</button>` : ""}
       ${b.lang ? `<p class="langboks">Vil du ha hele boka? Den lange utgaven tar ${esc(b.langLesetid)} å lese. <a href="${esc(b.lang)}">Les hele boka →</a></p>` : ""}
-      ${PLATTFORM && !b.gratis && !kommer(b) && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">${b.under === "enkeltflanerier" ? "Les flaneriet (for abonnenter)" : b.under === "flanerier" ? "Les første flaneri gratis" : "Les gratis utdrag"}</a>` : ""}
+      ${PLATTFORM && !b.gratis && !kommer(b) && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">${b.under === "enkeltflanerier" ? "Les flaneriet (for abonnenter)" : b.under === "kvinnesunnmore" ? "Les fortellingen (for abonnenter)" : b.under === "flanerier" ? "Les første flaneri gratis" : "Les gratis utdrag"}</a>` : ""}
     </div>
     ${VIS_MANUS && b.manus ? `<section class="reader" id="reader" hidden aria-label="Boka"></section>` : ""}`;
   $("#dlg").showModal();
