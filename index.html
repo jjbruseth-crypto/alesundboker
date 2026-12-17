@@ -371,6 +371,9 @@ const LANSERING = [
   ["kommune", "Rådhuset"],
   ["flanerier", "Åttitallet i Ålesund"],
   ["biografier", "Astrid Overaa"],
+  ["biografier", "Ina Breivik"],
+  ["krim", "Proveniens"],
+  ["zanzibar", "Ashas Mother"],
   ["romaner", "Hviteskolen del 1"],
   ["romaner", "Hviteskolen del 2"],
   ["serier", "Ålesunds nye historie"],
@@ -386,14 +389,14 @@ const MND = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "augus
 const ikkeUte = b => b.utgis && new Date() < new Date(b.utgis + "T00:00:00+01:00");
 const kommer = b => KOMMER[b.tittel] || (ikkeUte(b) ? (([y, m, d]) => `Kommer ${+d}. ${MND[m - 1]}${+y > 2027 ? " " + y : ""}`)(b.utgis.split("-")) : "");
 // Kort tekst over bøkene i en underfane
-const FANENOTAT = { serier: "Ti deler i fire bind. Del 1 er ute nå, og en ny del kommer annenhver måned. Den siste kommer 22. juli 2028.", kvinner: "Bind 2 kommer 26. februar og bind 3 24. april." };
-const UNDER = { kommune: "Ålesund kommune-trilogien", romaner: "Romaner", enkeltflanerier: "Enkeltstående flanerier", flanerier: "Flanerisamlinger", krim: "Ålesundkrim", sakprosa: "Sakprosa", biografier: "Biografier", serier: "Ålesunds nye historie", selvutvikling: "Selvutvikling", univers: "JJ's Univers", kin: "KIN Kvinner", aafk: "AaFK-bøker", sunnmoringer: "Sunnmøringer", kvinner: "Kvinnebøker" };
+const FANENOTAT = { serier: "Ti deler i fire bind. Del 1 er ute nå, og en ny del kommer annenhver måned. Den siste kommer 22. juli 2028.", kvinner: "Bind 2 kommer 26. februar og bind 3 24. april.", krim: "Del 2 kommer 16. januar og del 3 13. februar.", zanzibar: "Del 2 kommer 30. januar, del 3 27. februar og del 4 27. mars." };
+const UNDER = { kommune: "Ålesund kommune-trilogien", romaner: "Romaner", enkeltflanerier: "Enkeltstående flanerier", flanerier: "Flanerisamlinger", krim: "Ålesundkrim", sakprosa: "Sakprosa", biografier: "Flaneriportretter", serier: "Ålesunds nye historie", selvutvikling: "Selvutvikling", univers: "JJ's Univers", kin: "KIN Kvinner", aafk: "AaFK-bøker", sunnmoringer: "Sunnmøringer", kvinner: "Kvinnebøker", zanzibar: "Zanzibarbøker" };
 // Navn som er annerledes under Andre bøker
 const UNDER_ANDRE = { krim: "Krim" };
 // Underfaner som bare finnes under én hovedfane
-const BARE = { kommune: "alesund", enkeltflanerier: "alesund", univers: "andre", kin: "alesund", aafk: "alesund", sunnmoringer: "alesund", kvinner: "alesund" };
+const BARE = { zanzibar: "alesund", kommune: "alesund", enkeltflanerier: "alesund", univers: "andre", kin: "alesund", aafk: "alesund", sunnmoringer: "alesund", kvinner: "alesund" };
 const navn = (h, k) => (h === "andre" && UNDER_ANDRE[k]) || UNDER[k];
-const KODE = { kommune: "KOM", enkeltflanerier: "ENK", alesund: "ÅL", andre: "AN", flanerier: "FLA", krim: "KRI", sakprosa: "SAK", biografier: "BIO", serier: "SER", romaner: "ROM", selvutvikling: "SEL", univers: "JJU", kin: "KIN", aafk: "AFK", sunnmoringer: "SUN", kvinner: "KVI" };
+const KODE = { zanzibar: "ZAN", kommune: "KOM", enkeltflanerier: "ENK", alesund: "ÅL", andre: "AN", flanerier: "FLA", krim: "KRI", sakprosa: "SAK", biografier: "BIO", serier: "SER", romaner: "ROM", selvutvikling: "SEL", univers: "JJU", kin: "KIN", aafk: "AFK", sunnmoringer: "SUN", kvinner: "KVI" };
 
 /* ============================================================
    BØKENE. Ny bok = kopier en blokk og fyll ut.
@@ -409,6 +412,51 @@ const KODE = { kommune: "KOM", enkeltflanerier: "ENK", alesund: "ÅL", andre: "A
    eksempel: true = plassholder, fjernes når ekte bøker legges inn
    ============================================================ */
 let BOKER = [
+  { kfarge: "#c2185b", tittel: "Ina Breivik", undertittel: "Margot har ordet", hoved: "alesund", under: "biografier",
+    manus: "ina-breivik.html", fakta: "Et flaneriportrett · 23 kapitler", lesetid: "ca. 1 time",
+    sitat: "«Det var som å være gift med en rebus», sier Margot.",
+    omslagssitat: "Herlof døde av julebakst.",
+    teaser: `Herlof døde av julebakst. Margot sto over ham og stappet, sort etter sort, til han nesten ble kvalt. Hun ringte etter ambulanse, men kunne ikke bli med, for hun hadde makroner i ovnen.
+
+Margot er konstant 86. Hun har en nattpotte, en sprettert og et uoppgjort forhold til ei kråke. Hun ble født på Arbeideren i Ålesund i 2007, med Ina Breivik som mor, jordmor og den som betalte regningen for fødestua.
+
+«Margot har ordet» er et flaneriportrett av Ina Breivik og kvinnen hun skapte, fortalt i 23 korte kapitler.` },
+  { kfarge: "#e06f00", tittel: "Ashas Mother", undertittel: "Del 1 · Lavvann", hoved: "alesund", under: "zanzibar",
+    manus: "ashas-mother-1.html", serie: "Ashas Mother, del 1 av 4", lesetid: "ca. 2,5 timer",
+    sitat: "Det var tungt, og det gikk, og mer enn det spurte ingen om.",
+    omslagssitat: "Asha visste hvor tung en sekk med våt tare var, men hun hadde aldri veid en.",
+    teaser: `Ved lavvann står kvinnene i Jambiani ute i sjøåkrene, fullt påkledd, med vann til knærne og hendene under overflaten. På avstand ser det ut som om de står oppå havet.
+
+Asha vet hvor tung en sekk med våt tare er, selv om hun aldri har veid en. Kunnskapen sitter i ryggen og i hendene. Fatuma sier at hun kommer til å ødelegge ryggen. Asha svarer at den allerede er ødelagt.
+
+Første del av ASHAS MOTHER, en roman i fire deler om kvinnene ved havet på Zanzibar.` },
+  { utgis: "2027-01-30", kfarge: "#c2185b", tittel: "Ashas Mother", undertittel: "Del 2 · Tau", hoved: "alesund", under: "zanzibar",
+    manus: "ashas-mother-2.html", serie: "Ashas Mother, del 2 av 4", lesetid: "ca. 2,5 timer",
+    sitat: "Bryllup begynte ikke med bruden. De begynte med kvinner som arbeidet mens de fleste andre fortsatt sov.",
+    omslagssitat: "Gråte. Det gjør jeg hjemme. Her har du løken som unnskyldning.",
+    teaser: `Tre geiter, seks store gryter og mer ris enn Amina noen gang har sett på ett sted. Før soloppgang er kvinnene allerede i gang med bryllupet, og Halima har tatt sleiven som ingen tør ta fra henne.
+
+Saada sitter og skjærer løk. Kinnet hennes er som før igjen, og ingen nevner natten hos Asha. Landsbyen vet alt, men har forskjellige versjoner av det.
+
+Andre del av ASHAS MOTHER, en roman i fire deler om kvinnene ved havet på Zanzibar.` },
+  { utgis: "2027-02-27", kfarge: "#2e7d32", tittel: "Ashas Mother", undertittel: "Del 3 · Stein i risen", hoved: "alesund", under: "zanzibar",
+    manus: "ashas-mother-3.html", serie: "Ashas Mother, del 3 av 4", lesetid: "ca. 2,5 timer",
+    sitat: "Man kan like noe og klage på det.",
+    omslagssitat: "Ordene på tavlen ventet på ett svar.",
+    teaser: `Lærer Mariam skriver NÅR JEG BLIR STOR på tavla, og klassen begynner å lage lyd før hun har lagt fra seg krittet. Jamila skal bli sykepleier. Leyla skal bli lærer. Amina har fått oppgaven før, og da skrev hun at hun ikke visste ennå.
+
+Det går ikke an å skrive det samme en gang til.
+
+Tredje del av ASHAS MOTHER, en roman i fire deler om kvinnene ved havet på Zanzibar.` },
+  { utgis: "2027-03-27", kfarge: "#8338ec", tittel: "Ashas Mother", undertittel: "Del 4 · Kanten", hoved: "alesund", under: "zanzibar",
+    manus: "ashas-mother-4.html", serie: "Ashas Mother, del 4 av 4", lesetid: "ca. 2,5 timer",
+    sitat: "Hun hadde sett eldre jenter før.",
+    omslagssitat: "Jenta het Husna, og hun hadde en skjorte som var hvitere enn hvite skjorter pleide å være.",
+    teaser: `Husna gikk to klasser over dem. Nå står hun ved lærerens bord med papirer under armen og en smal veske over skulderen, og hun ser ikke ut som en elev som venter på beskjed.
+
+Amina regner det femte regnestykket feil. Noen eldre jenter går fortsatt på skolen. Noen hjelper mødrene sine hjemme. Noen blir gift så tidlig at det ikke henger sammen. Og noen har en veske med to rom foran.
+
+Fjerde og siste del av ASHAS MOTHER, en roman i fire deler om kvinnene ved havet på Zanzibar.` },
   { kfarge: "#d62839", tittel: "Ålesund kommune", undertittel: "En svært omstendelig kjærlighetserklæring · Bok 1", hoved: "alesund", under: "kommune", gratis: true,
     manus: "kjaerlighetserklaering-1.html", serie: "Ålesund kommune-trilogien, bok 1 av 3",
     sitat: "Ålesund har fjell, hav, sund, broer, øyer, jugendstil og en befolkning som gjennom generasjoner har utviklet en bemerkelsesverdig evne til å mene at ting kunne vært organisert litt bedre. Særlig parkering.",
@@ -483,15 +531,33 @@ I denne flaneribiografien følger forfatteren ham fra gutten under bordet til de
 Kjersti Horn lå på sykehus som nittenåring og leste «Shopping and Fucking». Siden har hun latt en skuespiller føde åtte barn på scenen, satt et ektepar i et glassbur og sendt filmfotografer løpende gjennom teatrets kjeller. I dag leder hun Det Norske Teatret.
 
 John John Bruseth har aldri snakket med henne. I denne flaneribiografien følger han sporene hennes fra Long Island til danskebåten, og havner underveis i feil frakk, i Torvald Helmers stue med tolv papegøyer og i en rettssak der en maskin dømmer manuset hans. Han sier fra om hva han vet, og hva han finner på.` },
-  { tittel: "Proveniens", undertittel: "En Ålesundkrim", hoved: "alesund", under: "krim",
-    omslag: "proveniens.webp", manus: "proveniens.html", farge: "#f4f2ee", tekstfarge: "#0b3d7a",
-    sitat: "Skjermen sa grønt mens gutten skrapte.",
+  { kfarge: "#1d3a8a", tittel: "Proveniens", undertittel: "Del 1 · Feil sko for været", hoved: "alesund", under: "krim",
+    manus: "proveniens-1.html", serie: "Proveniens, en Ålesundkrim, del 1 av 3", lesetid: "ca. 1,5 timer",
+    sitat: "Folk var redde for feil ting. De var redde for maleriene. Egil var redd for luftfuktigheten.",
     omslagssitat: "Ingen stjal bare et bilde. Noen tok også historien som hang rundt det, og etterlot stillheten som bevis.",
-    teaser: `En mandag morgen i august låser vaktmesteren opp KUBE, kunstmuseet i den gamle Norges Bank-bygningen i Ålesund. Fem malerier er borte, og alarmloggen sier at alt er i orden. Døra til det gamle bankhvelvet står på gløtt. Der inne ligger en ung mann, stengt inne, med skrapemerker på innsiden av ståldøra.
+    teaser: `En mandag morgen i august låser vaktmester Egil Vatne opp KUBE, kunstmuseet i den gamle Norges Bank-bygningen i Ålesund. Fem malerier er borte, og alarmloggen sier at alt er i orden. Døra til det gamle bankhvelvet står på gløtt. Der inne ligger en ung mann, stengt inne, med skrapemerker på innsiden av ståldøra.
 
-Etterforsker Ingunn Skjong går til fots, skriver med blyant og stoler ikke på skjermer. Hun ser det andre overser: Tyvene tok nettopp de bildene som skulle analyseres uka etter, og et sjette, lite grått maleri er også borte. Kanskje var dette ikke et tyveri. Kanskje ville noen bli kvitt noe.
+Etterforsker Ingunn Skjong går til fots, skriver med blyant og stoler ikke på skjermer. Hun ser det andre overser: Tyvene tok nettopp de bildene som skulle analyseres uka etter.
 
-En rømt tyv gjemmer seg i fjordene, og folk som vet noe begynner å dø i ulykker. Saken blir et kappløp gjennom jugendbyens bakgårder, sjøbuer og styrerom. Ingunn lærer at et bilde ikke er verdt malingen, men historien sin. Og at baksiden aldri lyver.` },
+Første del av PROVENIENS, en Ålesundkrim i tre deler.` },
+  { utgis: "2027-01-16", kfarge: "#d62839", tittel: "Proveniens", undertittel: "Del 2 · Bildet ingen fikk snu", hoved: "alesund", under: "krim",
+    manus: "proveniens-2.html", serie: "Proveniens, en Ålesundkrim, del 2 av 3", lesetid: "ca. 2 timer",
+    sitat: "En gal proveniens er et problem man løser. Denne var ikke gal. Den var bare tynn.",
+    omslagssitat: "Det var det hun gjorde når verden falt fra hverandre. Hun ordnet.",
+    teaser: `En gutt er død i museet hennes, og to av bildene hennes er borte. Vibeke Aarø gjør det hun alltid gjør når verden faller fra hverandre: Hun ordner mapper. Fire av dem er enkle. Den femte får hun ikke lagt fra seg.
+
+Det er det lille bildet, kvinnen ved vinduet, malt bakfra i rustfiolett lys. Historien til bildet er ikke gal. Den er bare tynn. Og hullet i den er flere tiår langt.
+
+Andre del av PROVENIENS, en Ålesundkrim i tre deler.` },
+  { utgis: "2027-02-13", kfarge: "#00897b", tittel: "Proveniens", undertittel: "Del 3 · Baksiden lyver aldri", hoved: "alesund", under: "krim",
+    manus: "proveniens-3.html", serie: "Proveniens, en Ålesundkrim, del 3 av 3", lesetid: "ca. 1,5 timer",
+    sitat: "Det er en egen følelse å ha rett om en død mann.",
+    omslagssitat: "En mann med feil sko trengte all den nåden mørket kunne gi.",
+    teaser: `Steinar drar tilbake til byen om natten, for om natten er det færre øyne. I tre dager i en sjøbu har han regnet på hvor Robin ville gjemt det. Robin var et ekorn. Han gjemte ting slik andre pustet, og alltid på samme måte.
+
+Ved Skansekaia finner Steinar det gutten døde for. Et lite, grått bilde av en kyst rett før regn. Nå begynner kappløpet om hva som står på baksiden.
+
+Tredje og siste del av PROVENIENS, en Ålesundkrim i tre deler.` },
   { tittel: "Ni år for sent", undertittel: "Nittini flanerier til Brunholmkaia", hoved: "alesund", under: "romaner",
     manus: "ni-ar-for-sent.html",
     omslag: "ni-ar-for-sent.webp", farge: "#f4f2ee", tekstfarge: "#7a2410",
@@ -1576,7 +1642,7 @@ BOKER.forEach(b => {
 // Omslaget tegnes likt for alle bøker. Bare fargen følger kategorien.
 // Klare, rene farger per kategori (alle har god nok kontrast mot den lyse omslagsbakgrunnen)
 const KATFARGE = { biografier: "#8338ec", krim: "#1d4ed8", romaner: "#d62839", flanerier: "#0f9d58",
-  serier: "#0077b6", kommune: "#1b4965", enkeltflanerier: "#2a9d8f", selvutvikling: "#9d4edd", univers: "#0a84c6", sakprosa: "#00897b", kin: "#c2185b", aafk: "#e06f00", sunnmoringer: "#2a9d8f", kvinner: "#c2185b" };
+  serier: "#0077b6", kommune: "#1b4965", zanzibar: "#e06f00", enkeltflanerier: "#2a9d8f", selvutvikling: "#9d4edd", univers: "#0a84c6", sakprosa: "#00897b", kin: "#c2185b", aafk: "#e06f00", sunnmoringer: "#2a9d8f", kvinner: "#c2185b" };
 // Enkeltbøker kan ha egen farge (kfarge), f.eks. hver del av Ålesunds nye historie
 const katfarge = b => b.kfarge || KATFARGE[b.under] || "#2c4a52";
 // Ekstra linjefarge for enkelte kategorier (AaFK: oransje tittel, blå linje)
