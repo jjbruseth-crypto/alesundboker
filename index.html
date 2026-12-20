@@ -264,8 +264,8 @@ dialog::backdrop { background: rgba(10, 25, 30, .6); }
         <a class="btn tilbud-knapp" href="#katalog" data-u-goto="kommune">Les trilogien gratis</a>
       </div>
       <div class="tilbud">
-        <p class="tilbud-pris"><strong>Abonnement kr&nbsp;<span data-abopris>248</span></strong> for ett år</p>
-        <p class="tilbud-tidlig" data-tidlig><strong>Lanseringspris:</strong> kr&nbsp;248 for et helt år hvis du abonnerer før 1. februar. Deretter kr&nbsp;399.</p>
+        <p class="tilbud-pris"><strong>Abonnement kr&nbsp;<span data-abopris>139</span></strong> for ett år</p>
+        <p class="tilbud-tidlig" data-tidlig><strong>Tidlig tilgang:</strong> kr&nbsp;139 for et helt år hvis du abonnerer før 1. januar. Da får du lese hele biblioteket med en gang, før det åpner for alle 8. januar. Deretter kr&nbsp;339.</p>
         <p>Du får tilgang til alle bøkene som ligger i biblioteket nå, og nye bøker som kommer ut i løpet av abonnementsåret. Året regnes fra dagen du betaler. Blant bøkene som kommer i 2027: <em>Fra stjernestøv til astronaut</em> bind 2 (26. februar) og bind 3 (24. april), og en ny del av <em>Ålesunds nye historie</em> annenhver måned.</p>
         <p class="tilbud-garanti">Pengene tilbake innen 14 dager hvis du ikke er fornøyd.</p>
         <a class="btn tilbud-knapp" id="abonnerKnapp" href="/kjop?produkt=abonnement" hidden>Kjøp abonnement</a>
@@ -291,7 +291,7 @@ dialog::backdrop { background: rgba(10, 25, 30, .6); }
     <div>
       <p>Alle bøkene her er skrevet av John John Bruseth, og alle handler om Ålesund og Sunnmøre: byen, folket, havet og historien.</p>
       <p>Det kommer nye Ålesundbøker gjennom hele året, og en ny fortelling i Kvinnene som bygde Sunnmøre hver uke. Meld deg på nyhetsbrevet, så får du beskjed hver gang en ny bok kommer ut.</p>
-      <p>Et abonnement koster kr&nbsp;399 for ett år, regnet fra dagen du betaler. Abonnerer du før 1. februar 2027, betaler du bare kr&nbsp;248 for det første året. Du får alle bøkene i biblioteket og nye bøker som kommer ut i løpet av abonnementsåret. Er du ikke fornøyd, får du pengene tilbake innen 14 dager.</p>
+      <p>Et abonnement koster kr&nbsp;339 for ett år, regnet fra dagen du betaler. Abonnerer du før 1. januar 2027, betaler du bare kr&nbsp;139 for det første året. Du får alle bøkene i biblioteket og nye bøker som kommer ut i løpet av abonnementsåret. Er du ikke fornøyd, får du pengene tilbake innen 14 dager.</p>
     </div>
   </section>
 </div>
@@ -344,9 +344,9 @@ dialog::backdrop { background: rgba(10, 25, 30, .6); }
    ============================================================ */
 const FORFATTER = "John John Bruseth";
 const PRIS = 149;
-// Bare abonnement, ikke enkeltsalg. Lanseringspris før 1. februar 2027.
+// Bare abonnement, ikke enkeltsalg. Tidlig-tilgang-pris før 1. januar 2027.
 const ENKELTSALG = false;
-const ABO_PRIS = new Date() < new Date("2027-02-01T00:00:00+01:00") ? 248 : 399;
+const ABO_PRIS = new Date() < new Date("2027-01-01T00:00:00+01:00") ? 139 : 339;
 // Adressen påmeldingene sendes til (fra nyhetsbrevtjenesten). Tom = ikke koblet ennå.
 const NYHETSBREV_URL = document.documentElement.dataset.plattform === "1" ? "/api/nyhetsbrev" : "";
 // true = prototype: kjøp og påmelding vises som demo, ingenting lagres eller betales.
@@ -2521,7 +2521,7 @@ function openBook(i) {
       ${PROTOTYPE && !b.kjop ? checkoutHTML(b) : ""}
       ${VIS_MANUS && b.manus ? `<button class="btn ghost readbtn" type="button" id="readBtn">Les boka</button>` : ""}
       ${b.lang ? `<p class="langboks">Vil du ha hele boka? Den lange utgaven tar ${esc(b.langLesetid)} å lese. <a href="${esc(b.lang)}">Les hele boka →</a></p>` : ""}
-      ${PLATTFORM && !b.gratis && !kommer(b) && FORHAND ? `<span class="btn ghost readbtn" aria-disabled="true">Kommer i januar</span>` : ""}${PLATTFORM && !b.gratis && !kommer(b) && !FORHAND && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">${b.under === "enkeltflanerier" ? "Les flaneriet (for abonnenter)" : b.under === "kvinnesunnmore" ? "Les fortellingen (for abonnenter)" : b.under === "flanerier" ? "Les første flaneri gratis" : "Les gratis utdrag"}</a>` : ""}
+      ${PLATTFORM && !b.gratis && !kommer(b) && FORHAND && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">Åpner 8. januar · abonnenter leser nå</a>` : ""}${PLATTFORM && !b.gratis && !kommer(b) && !FORHAND && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">${b.under === "enkeltflanerier" ? "Les flaneriet (for abonnenter)" : b.under === "kvinnesunnmore" ? "Les fortellingen (for abonnenter)" : b.under === "flanerier" ? "Les første flaneri gratis" : "Les gratis utdrag"}</a>` : ""}
     </div>
     ${VIS_MANUS && b.manus ? `<section class="reader" id="reader" hidden aria-label="Boka"></section>` : ""}`;
   $("#dlg").showModal();
@@ -2610,7 +2610,7 @@ $("#dlg").addEventListener("click", e => { if (e.target.id === "dlg") $("#dlg").
 $("#q").addEventListener("input", renderGrid);
 
 document.querySelectorAll("[data-abopris]").forEach(e => e.textContent = ABO_PRIS);
-document.querySelectorAll("[data-tidlig]").forEach(e => e.hidden = ABO_PRIS !== 248);
+document.querySelectorAll("[data-tidlig]").forEach(e => e.hidden = ABO_PRIS !== 139);
 document.querySelectorAll("[data-u-goto]").forEach(a => a.addEventListener("click", () => { hoved = "alesund"; under = a.dataset.uGoto; renderTabs(); renderGrid(); }));
 if (PLATTFORM) { $("#toppnav").insertAdjacentHTML("beforeend", `<a href="/min-side">Min side</a>`); $("#abonnerKnapp").hidden = false; $("#protoBar").hidden = true; }
 renderShelf(); renderTabs(); renderGrid();
