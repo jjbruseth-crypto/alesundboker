@@ -265,8 +265,8 @@ dialog::backdrop { background: rgba(10, 25, 30, .6); }
       </div>
       <div class="tilbud">
         <p class="tilbud-pris"><strong>Abonnement kr&nbsp;<span data-abopris>139</span></strong> for ett år</p>
-        <p class="tilbud-tidlig" data-tidlig><strong>Tidlig tilgang:</strong> kr&nbsp;139 for et helt år hvis du abonnerer før 1. januar. Da får du lese hele biblioteket med en gang, før det åpner for alle 8. januar. Deretter kr&nbsp;339.</p>
-        <p>Du får tilgang til alle bøkene som ligger i biblioteket nå, og nye bøker som kommer ut i løpet av abonnementsåret. Året regnes fra dagen du betaler. Blant bøkene som kommer i 2027: <em>Fra stjernestøv til astronaut</em> bind 2 (26. februar) og bind 3 (24. april), og en ny del av <em>Ålesunds nye historie</em> annenhver måned.</p>
+        <p class="tilbud-tidlig" data-tidlig><strong>Tidlig tilgang:</strong> kr&nbsp;139 for et helt år hvis du abonnerer før 1. januar. Da får du lese <em>Margot har ordet</em> om Ina Breivik med en gang, før biblioteket åpner for alle 8. januar. Deretter kr&nbsp;339 for abonnementet.</p>
+        <p>Du får tilgang til alle bøkene som ligger i biblioteket nå, og nye bøker som kommer ut i løpet av abonnementsåret. Året regnes fra dagen du betaler. Blant bøkene som kommer i 2027 er <em>Astrid Overaa</em>, <em>Harald Grytten</em>, <em>Fra stjernestøv til astronaut</em>, <em>Ålesunds nye historie</em>, <em>Jentene i fra Ålesund</em>, <em>Kvinnene som bygde Sunnmøre</em>, en rekke flanerier og mye mer.</p>
         <p class="tilbud-garanti">Pengene tilbake innen 14 dager hvis du ikke er fornøyd.</p>
         <a class="btn tilbud-knapp" id="abonnerKnapp" href="/kjop?produkt=abonnement" hidden>Kjøp abonnement</a>
       </div>
@@ -496,7 +496,7 @@ const MND = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "augus
 // Før 8. januar kan bare gratisbøkene (kommunetrilogien) leses. Omslag og baksidetekst vises for alle.
 const FORHAND = new Date() < new Date("2027-01-08T00:00:00+01:00");
 const ikkeUte = b => b.utgis && new Date() < new Date(b.utgis + "T00:00:00+01:00");
-const kommer = b => KOMMER[b.tittel] || (ikkeUte(b) ? (([y, m, d]) => `Kommer ${+d}. ${MND[m - 1]}${+y > 2027 ? " " + y : ""}`)(b.utgis.split("-")) : "");
+const kommer = b => KOMMER[b.tittel] || (FORHAND && !b.gratis && b.tittel !== "Ina Breivik" ? "Kommer 8. januar" : "") || (ikkeUte(b) ? (([y, m, d]) => `Kommer ${+d}. ${MND[m - 1]}${+y > 2027 ? " " + y : ""}`)(b.utgis.split("-")) : "");
 // Kort tekst over bøkene i en underfane
 const FANENOTAT = { biografier: "Fru Brande kommer 8. januar.", detsies: "En ny føljetong om sju kvinner i dagens Ålesund. Første kapittel kommer fredag 8. januar og er gratis. Deretter kommer et nytt kapittel hver fredag.", romaner: "Sørgebussen kommer i tre deler: del 1 er ute nå, del 2 kommer 19. februar og del 3 19. mars. Hviteskolen del 2 kommer 1. februar.", kvinnesunnmore: "76 korte fortellinger om kvinner som bygde Sunnmøre, fra bronsealderen til i dag. Prologen og de 17 første er ute nå, og en ny kommer hver mandag.", serier: "Ti deler i fire bind. Del 1 er ute nå, og en ny del kommer annenhver måned. Den siste kommer 22. juli 2028.", kvinner: "Bind 2 kommer 26. februar og bind 3 24. april.", krim: "Del 2 kommer 16. januar og del 3 13. februar.", zanzibar: "Del 2 kommer 30. januar, del 3 27. februar og del 4 27. mars." };
 const UNDER = { kommune: "Ålesund kommune-trilogien", kvinnesunnmore: "Kvinnene som bygde Sunnmøre", detsies: "Det sies i Ålesund", biografier: "Flaneriportretter", krim: "Ålesundkrim", zanzibar: "Zanzibarbøker", kvinner: "Kvinnebøker", romaner: "Ålesundromaner", enkeltflanerier: "Flanerier til kaffen", flanerier: "Flanerisamlinger", sunnmoringer: "Bøker for sunnmøringer", serier: "Ålesunds nye historie", sakprosa: "Sakprosa", selvutvikling: "Selvutvikling", univers: "JJ's Univers", kin: "KIN Kvinner", aafk: "AaFK-bøker" };
@@ -2380,7 +2380,13 @@ Andre bind handler om fremtiden med ledning: videobutikken som tempel, kassetten
 
 ÅTTITALLET I ÅLESUND er en morsom og kjærlig bok om et tiår da framtida kom i eske og måtte kobles til.` }
 ];
+// Fram til 8. januar vises bare utvalget for Ålesund kommune.
+const KOMMUNEUTVALG = [["kommune"], ["biografier", "Ina Breivik"], ["romaner", "Sørgebussen", "Del 1"], ["krim", "Proveniens", "Del 1"],
+  ["detsies", "Det sies i Ålesund"], ["zanzibar", "Ashas Mother", "Kvinnene ved havet · Del 1"], ["kvinnesunnmore", "Gullringen i Ulstein"],
+  ["kvinnesunnmore", "Gørvels regnskap"], ["flanerier", "Jentene i fra Ålesund"], ["flanerier", "Åttitallet i Ålesund", "Bind 1"],
+  ["enkeltflanerier", "Milt på biblioteket"]];
 BOKER = BOKER.filter(b => b.hoved === "alesund" && LANSERING.some(([u, t, st]) => b.under === u && b.tittel === t && (!st || (b.undertittel || "").startsWith(st))));
+if (FORHAND) BOKER = BOKER.filter(b => KOMMUNEUTVALG.some(([u, t, st]) => b.under === u && (!t || b.tittel === t) && (!st || (b.undertittel || "").startsWith(st))));
 </script>
 <script>
 const $ = s => document.querySelector(s);
@@ -2449,7 +2455,7 @@ function renderGrid() {
   const q = $("#q").value.trim().toLowerCase();
   const list = BOKER.map((b, i) => [b, i]).filter(([b]) =>
     q ? (b.tittel + " " + (b.undertittel || "")).replace(/\u00AD/g, "").toLowerCase().includes(q) : b.hoved === hoved && b.under === under);
-  const notat = !q && FANENOTAT[under];
+  const notat = !q && !FORHAND && FANENOTAT[under];
   $("#fanenotat").hidden = !notat;
   $("#fanenotat").textContent = notat || "";
   $("#grid").innerHTML = list.map(([b, i]) => `
@@ -2521,7 +2527,7 @@ function openBook(i) {
       ${PROTOTYPE && !b.kjop ? checkoutHTML(b) : ""}
       ${VIS_MANUS && b.manus ? `<button class="btn ghost readbtn" type="button" id="readBtn">Les boka</button>` : ""}
       ${b.lang ? `<p class="langboks">Vil du ha hele boka? Den lange utgaven tar ${esc(b.langLesetid)} å lese. <a href="${esc(b.lang)}">Les hele boka →</a></p>` : ""}
-      ${PLATTFORM && !b.gratis && !kommer(b) && FORHAND && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">Åpner 8. januar · abonnenter leser nå</a>` : ""}${PLATTFORM && !b.gratis && !kommer(b) && !FORHAND && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">${b.under === "enkeltflanerier" ? "Les flaneriet (for abonnenter)" : b.under === "kvinnesunnmore" ? "Les fortellingen (for abonnenter)" : b.under === "flanerier" ? "Les første flaneri gratis" : "Les gratis utdrag"}</a>` : ""}
+      ${PLATTFORM && !b.gratis && !kommer(b) && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">${b.under === "enkeltflanerier" ? "Les flaneriet (for abonnenter)" : b.under === "kvinnesunnmore" ? "Les fortellingen (for abonnenter)" : b.under === "flanerier" ? "Les første flaneri gratis" : "Les gratis utdrag"}</a>` : ""}
     </div>
     ${VIS_MANUS && b.manus ? `<section class="reader" id="reader" hidden aria-label="Boka"></section>` : ""}`;
   $("#dlg").showModal();
