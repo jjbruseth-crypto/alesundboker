@@ -493,6 +493,8 @@ const LANSERING = [
 const KOMMER = {};
 // utgis: "ÅÅÅÅ-MM-DD" = boka vises med omslag og baksidetekst, men kan ikke leses før den dagen
 const MND = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
+// Før 8. januar kan bare gratisbøkene (kommunetrilogien) leses. Omslag og baksidetekst vises for alle.
+const FORHAND = new Date() < new Date("2027-01-08T00:00:00+01:00");
 const ikkeUte = b => b.utgis && new Date() < new Date(b.utgis + "T00:00:00+01:00");
 const kommer = b => KOMMER[b.tittel] || (ikkeUte(b) ? (([y, m, d]) => `Kommer ${+d}. ${MND[m - 1]}${+y > 2027 ? " " + y : ""}`)(b.utgis.split("-")) : "");
 // Kort tekst over bøkene i en underfane
@@ -2519,7 +2521,7 @@ function openBook(i) {
       ${PROTOTYPE && !b.kjop ? checkoutHTML(b) : ""}
       ${VIS_MANUS && b.manus ? `<button class="btn ghost readbtn" type="button" id="readBtn">Les boka</button>` : ""}
       ${b.lang ? `<p class="langboks">Vil du ha hele boka? Den lange utgaven tar ${esc(b.langLesetid)} å lese. <a href="${esc(b.lang)}">Les hele boka →</a></p>` : ""}
-      ${PLATTFORM && !b.gratis && !kommer(b) && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">${b.under === "enkeltflanerier" ? "Les flaneriet (for abonnenter)" : b.under === "kvinnesunnmore" ? "Les fortellingen (for abonnenter)" : b.under === "flanerier" ? "Les første flaneri gratis" : "Les gratis utdrag"}</a>` : ""}
+      ${PLATTFORM && !b.gratis && !kommer(b) && FORHAND ? `<span class="btn ghost readbtn" aria-disabled="true">Kommer i januar</span>` : ""}${PLATTFORM && !b.gratis && !kommer(b) && !FORHAND && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">${b.under === "enkeltflanerier" ? "Les flaneriet (for abonnenter)" : b.under === "kvinnesunnmore" ? "Les fortellingen (for abonnenter)" : b.under === "flanerier" ? "Les første flaneri gratis" : "Les gratis utdrag"}</a>` : ""}
     </div>
     ${VIS_MANUS && b.manus ? `<section class="reader" id="reader" hidden aria-label="Boka"></section>` : ""}`;
   $("#dlg").showModal();
