@@ -368,6 +368,7 @@ const NYHETSBREV_URL = document.documentElement.dataset.plattform === "1" ? "/ap
 const PROTOTYPE = false;
 // true når siden kjører i den nye løsningen (alesundboker.no) med innlogging og lesing
 const PLATTFORM = document.documentElement.dataset.plattform === "1";
+let ABONNENT = false;
 // true = «Les boka» vises for bøker med manus. Av i fastprisperioden: bøkene selges bare enkeltvis.
 const VIS_MANUS = false;
 
@@ -2532,7 +2533,7 @@ function openBook(i) {
       <div class="buy">
         ${kommer(b) ? `<span class="big">${esc(kommer(b))}</span>`
         : b.gratis ? `<span class="big">Gratis</span>${PLATTFORM ? `<a class="btn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">Les hele boka gratis</a>` : `<span class="callno">Åpnes 21. desember</span>`}`
-        : !ENKELTSALG ? `<span class="big">I abonnementet</span>${PLATTFORM ? `<a class="btn" href="/kjop?produkt=abonnement">Abonner for kr ${ABO_PRIS}</a>` : ""}`
+        : !ENKELTSALG ? (ABONNENT && b.manus && !b.manus.includes("/") ? `<span class="big">I abonnementet ditt</span><a class="btn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">Les boka</a>` : `<span class="big">I abonnementet</span>${PLATTFORM ? `<a class="btn" href="/kjop?produkt=abonnement">Abonner for kr ${ABO_PRIS}</a>` : ""}`)
         : `<span class="big">kr ${PRIS}</span>
         ${b.kjop ? `<a class="btn" href="${esc(b.kjop)}" target="_blank" rel="noopener">Kjøp boka</a>`
           : PROTOTYPE ? `<button class="btn" type="button" id="buyBtn">Kjøp boka</button>`
@@ -2542,7 +2543,7 @@ function openBook(i) {
       ${PROTOTYPE && !b.kjop ? checkoutHTML(b) : ""}
       ${VIS_MANUS && b.manus ? `<button class="btn ghost readbtn" type="button" id="readBtn">Les boka</button>` : ""}
       ${b.lang ? `<p class="langboks">Vil du ha hele boka? Den lange utgaven tar ${esc(b.langLesetid)} å lese. <a href="${esc(b.lang)}">Les hele boka →</a></p>` : ""}
-      ${PLATTFORM && !b.gratis && !kommer(b) && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">${b.under === "enkeltflanerier" ? "Les flaneriet (for abonnenter)" : b.under === "kvinnesunnmore" ? "Les fortellingen (for abonnenter)" : b.under === "flanerier" ? "Les første flaneri gratis" : "Les gratis utdrag"}</a>` : ""}
+      ${PLATTFORM && !ABONNENT && !b.gratis && !kommer(b) && b.manus && !b.manus.includes("/") ? `<a class="btn ghost readbtn" href="/les/${esc(b.manus.replace(/\.html$/, ""))}">${b.under === "enkeltflanerier" ? "Les flaneriet (for abonnenter)" : b.under === "kvinnesunnmore" ? "Les fortellingen (for abonnenter)" : b.under === "flanerier" ? "Les første flaneri gratis" : "Les gratis utdrag"}</a>` : ""}
     </div>
     ${VIS_MANUS && b.manus ? `<section class="reader" id="reader" hidden aria-label="Boka"></section>` : ""}`;
   $("#dlg").showModal();
@@ -2633,7 +2634,14 @@ $("#q").addEventListener("input", renderGrid);
 document.querySelectorAll("[data-abopris]").forEach(e => e.textContent = ABO_PRIS);
 document.querySelectorAll("[data-tidlig]").forEach(e => e.hidden = ABO_PRIS !== 139);
 document.querySelectorAll("[data-u-goto]").forEach(a => a.addEventListener("click", () => { hoved = "alesund"; under = a.dataset.uGoto; renderTabs(); renderGrid(); }));
-if (PLATTFORM) { $("#toppnav").insertAdjacentHTML("beforeend", `<a href="/min-side">Min side</a>`); $("#abonnerKnapp").hidden = false; $("#protoBar").hidden = true; }
+if (PLATTFORM) { $("#toppnav").insertAdjacentHTML("beforeend", `<a href="/min-side">Min side</a>`); $("#abonnerKnapp").hidden = false; $("#protoBar").hidden = true;
+  fetch("/api/meg", { credentials: "same-origin" }).then((r) => r.ok ? r.json() : null).then((m) => {
+    if (!m || !m.abonnent) return;
+    ABONNENT = true;
+    const k = $("#abonnerKnapp");
+    k.textContent = "Du abonnerer – se Min side"; k.href = "/min-side";
+  }).catch(() => {});
+}
 renderShelf(); renderTabs(); renderGrid();
 // Stripa øverst vises alltid: «Kjøp åpnes snart»
 if (NYHETSBREV_URL && !store.get("nyhetsbrev")) setTimeout(() => $("#welcome").showModal(), 600);
